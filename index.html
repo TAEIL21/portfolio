@@ -1,633 +1,262 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>제품 디자인 포트폴리오</title>
-<meta name="claude:search" content="제품 디자인·UI/UX 포트폴리오. PartiKon 가라오케 파티 스피커가 첫 화면이고, 상단 우측 메뉴에서 체온모니터링 헤드셋과 수면케어 디바이스로 전환한다. Chorder와 PA System은 준비 중이다.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>최태일 · Product / UI·UX Designer</title>
+<meta name="description" content="Product / UI·UX Designer 최태일. 디바이스와 GUI가 결합된 제품 경험을 문제 정의부터 인터랙션 구조, 시각화, 개발 연동 문서화까지 설계합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="최태일 · Product / UI·UX Designer">
+<meta property="og:description" content="Device UX · HMI · Product Experience Designer. 가정용 노래방 엔터테인먼트 기기, Emotion AI 사운드 시스템, 체온 모니터링 헤드셋, 수면케어 디바이스.">
+<meta property="og:image" content="https://taeil21.github.io/portfolio/img/cover-partikon.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23130e1d'/><circle cx='16' cy='16' r='7' fill='%23ffc72c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: product-launch one-pager. Full-bleed key visual, then alternating media/spec sections on a deep plum stage taken from the device GUI; logo yellow is the single accent. */
 :root{
   --stage:#130e1d; --stage-2:#1b1428; --card:#231a33; --card-2:#2d2240;
   --line:rgba(236,226,255,.12); --fg:#f4f0fa; --muted:#aaa0bb; --dim:#7d7390;
   --yellow:#ffc72c; --yellow-ink:#2a1d00; --plum:#6b2f8f; --magenta:#b02a6e;
-  --fabric:#af272f; --coolgray:#53565a; --g429:#a2aaad;
-  --ok:#7ed957; --bad:#ff5a4f;
   --display:"Fredoka","IBM Plex Sans KR",system-ui,sans-serif;
   --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --wrap:1180px;
-  color-scheme:dark;
+  --wrap:1180px; color-scheme:dark;
 }
 *{box-sizing:border-box}
-[hidden]{display:none!important}
-h1,h2,h3,p,li,figcaption{word-break:keep-all;overflow-wrap:anywhere}
 html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{background:var(--stage);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--stage);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
+h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:anywhere}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-
-/* portfolio header: project switcher */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:rgba(19,14,29,.92)}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(19,14,29,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.nav{position:sticky;top:0;z-index:40;background:rgba(19,14,29,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
-.brand{flex:none;display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;flex:none}
 .brand b{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em}
-.brand span{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.projects{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:2px}
-.projects a,.projects span.soon{display:flex;align-items:baseline;gap:8px;padding:7px 12px;border-radius:8px;font-size:14px;text-decoration:none;white-space:nowrap;color:var(--muted)}
-.projects a:hover{color:var(--fg);background:var(--card)}
-.projects .no{font-family:var(--mono);font-size:11px;color:var(--dim)}
-.projects a[aria-current="page"]{color:var(--fg);background:var(--card)}
-.projects a[aria-current="page"] .no{color:var(--yellow)}
-.projects span.soon{color:var(--dim);cursor:default}
-.projects span.soon em{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 6px}
-.menu-btn{display:none;margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--fg);font:500 14px var(--sans);padding:7px 14px;border-radius:999px;cursor:pointer}
-.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
-@media (max-width:860px){
-  .menu-btn{display:block}
-  .projects{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;gap:2px;background:var(--stage-2);border-bottom:1px solid var(--line);
-    padding:10px max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px))}
-  .projects.open{display:flex}
-  .projects a,.projects span.soon{padding:12px}
-}
-.cta{flex:none;display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:var(--yellow);color:var(--yellow-ink);font-weight:600;font-size:14.5px;text-decoration:none}
-.cta:hover{filter:brightness(1.08)}
-.cta.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
-.cta.ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.brand span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.navlinks{margin-left:auto;display:flex;gap:22px;font-size:13px}
+.navlinks a{text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:1px solid transparent}
+.navlinks a:hover{color:var(--fg);border-color:var(--yellow)}
+@media(max-width:640px){.brand span{display:none}.navlinks{gap:14px;font-size:12px}}
 
 /* hero */
-.hero{position:relative;background:#8f7f73;height:min(56svh,620px);min-height:340px;overflow:hidden}
-.hero img,.hero video{width:100%;height:100%;object-fit:cover;object-position:center 70%;display:block}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(to bottom,transparent,var(--stage))}
-.scroll-cue{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
-.scroll-cue i{width:1px;height:36px;background:linear-gradient(var(--yellow),transparent)}
-@media (prefers-reduced-motion:no-preference){.scroll-cue i{animation:cue 1.8s ease-in-out infinite}}
-@keyframes cue{0%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.3);transform-origin:bottom}}
-.intro{position:relative;z-index:1;padding-block:72px 40px}
-.intro .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
-.intro h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 18px;text-wrap:balance}
-.intro p.lede{font-size:clamp(17px,1.8vw,20px);color:var(--muted);max-width:40em;margin:0}
-.intro .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:44px}
-.stats div{background:var(--stage-2);padding:20px 18px}
-.stats b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
-.stats span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
-@media (max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:last-child{grid-column:1/-1}}
+.hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,116px) 0 clamp(40px,6vw,64px);border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:120%;background:
+  radial-gradient(48% 46% at 22% 18%,rgba(107,47,143,.55),transparent 70%),
+  radial-gradient(40% 40% at 82% 8%,rgba(176,42,110,.42),transparent 72%),
+  radial-gradient(36% 38% at 60% 62%,rgba(255,199,44,.12),transparent 74%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--yellow);margin:0 0 22px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,6.4vw,68px);line-height:1.06;letter-spacing:-.02em;margin:0 0 8px}
+h1 .sub{display:block;font-size:clamp(19px,2.9vw,34px);font-weight:500;line-height:1.25;color:var(--yellow);margin-top:14px;letter-spacing:-.01em}
+.hero p{max-width:62ch}
+.lead{font-size:clamp(17px,2vw,21px);font-weight:600;line-height:1.5;margin:34px 0 14px}
+.body{color:var(--muted);font-size:15.5px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:44px 0 0}
+.stat{background:var(--stage);padding:18px 20px}
+.stat dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim);margin:0 0 6px}
+.stat dd{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(15px,1.7vw,19px);line-height:1.35}
+.stat dd small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--muted);margin-top:4px}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
 
-/* about band */
-.about{background:linear-gradient(var(--stage),var(--stage-2) 30%,var(--stage-2) 70%,var(--stage))}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding-block:44px}
-.about h2{font-size:20px;line-height:1.35;margin:0 0 10px;font-weight:600}
-.about h2 em{font-style:normal;color:var(--yellow)}
-.about p{margin:0;color:var(--muted);font-size:15px}
-.role{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:12px}
-.role .r{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px}
-.role .r>span:first-child{color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;padding-top:2px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-family:var(--sans);font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--fg)}
-@media (max-width:860px){.about .wrap{grid-template-columns:1fr;gap:24px}}
+/* section head */
+section{padding:clamp(52px,7vw,88px) 0}
+.shead{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:0 0 30px}
+.shead .dot{width:18px;height:18px;border-radius:50%;background:var(--yellow);flex:none;margin-bottom:5px}
+.shead h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.015em;margin:0;line-height:1.15}
+.shead p{margin:0 0 4px auto;max-width:46ch;color:var(--muted);font-size:14px}
 
-/* sections */
-section.s{padding-block:88px}
-.head{max-width:44em;margin-bottom:44px}
-.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);display:flex;gap:10px;align-items:center}
-.eyebrow i{font-style:normal;color:var(--dim)}
-.head h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.015em;margin:10px 0 14px;text-wrap:balance}
-.head p{color:var(--muted);margin:0;font-size:17px}
-h3{font-size:19px;font-weight:600;margin:0 0 8px;line-height:1.35}
-.sub{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,199,44,.5);box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.card .thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(150deg,var(--card-2),var(--stage-2));overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .thumb img{transform:scale(1.045)}
+.card .year{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;background:rgba(19,14,29,.78);border:1px solid var(--line);border-radius:999px;padding:5px 11px;backdrop-filter:blur(8px)}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--yellow);text-transform:uppercase}
+.card h3{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.01em;margin:0;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.card .meta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--dim)}
+.card .meta b{font-family:var(--mono);font-weight:500;letter-spacing:.04em;color:var(--muted)}
+.card .go{color:var(--yellow);font-weight:600}
+.card.soon{border-style:dashed;cursor:default}
+.card.soon:hover{transform:none;border-color:var(--line);box-shadow:none}
+.card.soon .thumb{display:grid;place-items:center;font-family:var(--display);font-size:clamp(44px,7vw,72px);color:rgba(236,226,255,.1)}
+.soon-badge{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;background:rgba(19,14,29,.78);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--muted)}
 
-.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
-.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-@media (max-width:900px){.split,.split.rev{grid-template-columns:1fr;gap:32px}}
-/* 좌우 박스 높이 맞춤 */
-.split.match{align-items:stretch}
-.split.match.vrm{grid-template-rows:auto auto;row-gap:0}
-.split.vrm>figure{display:contents}
-.split.vrm .shot{grid-row:1;grid-column:1}
-.split.vrm figcaption{grid-row:2;grid-column:1}
-.split.vrm .vr{grid-row:1;grid-column:2}
-.split.match .stage{height:100%}
-.split.lm>div{display:flex;flex-direction:column;gap:14px}
-.split.lm .shot{margin:0}
-.split.lm .modes{flex:1;display:flex;flex-direction:column}
-.split.lm .mode{flex:1;display:grid;align-items:center}
-.split.lm+.note{margin-top:16px}
-@media (max-width:900px){.split.vrm{gap:0;grid-template-rows:none}.split.vrm .shot,.split.vrm figcaption,.split.vrm .vr{grid-row:auto;grid-column:auto}.split.vrm .shot{align-self:start}.split.vrm figcaption{margin:12px 0 0}.split.vrm .vr{margin-top:28px}.split.match .stage{height:auto}}
-.stage{position:relative;border-radius:22px;background:radial-gradient(120% 90% at 50% 30%,#3a2550 0%,#1d1529 60%,var(--stage-2) 100%);border:1px solid var(--line);display:grid;place-items:center;padding:32px;overflow:hidden}
-.stage.flat{background:var(--stage-2)}
-.paper{background:#f5f4f7;border-radius:16px;padding:20px;color:#1d1a22}
-.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#2a1a40;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.shot img{width:100%}
-figure{margin:0}
-figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
-figcaption b{color:var(--fg);font-weight:600}
-.zoomable{cursor:zoom-in}
+/* archive */
+.archive{margin-top:26px;border:1px solid var(--line);border-radius:16px;background:var(--stage-2);overflow:hidden}
+.archive .row{display:flex;gap:16px;align-items:baseline;padding:15px 20px;border-top:1px solid var(--line);font-size:14px}
+.archive .row:first-child{border-top:0}
+.archive .row b{font-family:var(--display);font-weight:600;min-width:200px}
+.archive .row span{color:var(--muted)}
+.archive .row i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-left:auto;white-space:nowrap}
+@media(max-width:640px){.archive .row{flex-wrap:wrap}.archive .row b{min-width:0}.archive .row i{margin-left:0}}
 
-/* spec list */
-.spec{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.spec li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
-.spec li>span:first-child{color:var(--muted)}
-.spec .v{font-weight:500}
-.spec .m{display:block;font-family:var(--mono);font-size:12.5px;color:var(--dim);font-weight:400;margin-top:2px}
-.sw{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
-.sw::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c);border:1px solid rgba(255,255,255,.25)}
-.note{font-size:13.5px;color:var(--dim);margin-top:14px}
-.note.warn{color:#ffb4a8}
+/* profile */
+.profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:820px){.profile{grid-template-columns:1fr}}
+.profile .left h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.4vw,34px);line-height:1.2;letter-spacing:-.015em;margin:0 0 16px}
+.profile .left p{color:var(--muted);font-size:15px;margin:0 0 14px}
+.scope{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;grid-template-columns:repeat(2,1fr)}
+@media(max-width:560px){.scope{grid-template-columns:1fr}}
+.scope div{background:var(--stage);padding:16px 18px}
+.scope dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:var(--yellow);margin:0 0 7px}
+.scope dd{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.scope dd b{color:var(--fg);font-weight:600}
 
-/* overview callouts */
-.ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
-.ov .stage{padding:28px 20px}
-.ov .stage img{max-height:420px;width:auto}
-.ov .stage.bleed{padding-bottom:0;place-items:end center}
-.ov .stage.bleed img{max-height:none;width:min(100%,640px);height:auto}
-.ov .tag{position:absolute;font-size:12px;font-family:var(--mono);color:var(--fg);background:rgba(19,14,29,.75);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card b{display:block;font-size:15px}
-.card span{display:block;font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:4px}
-@media (max-width:900px){.ov{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* tabs */
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--stage-2);border:1px solid var(--line);margin-bottom:24px;max-width:100%;overflow-x:auto}
-.tabs button{border:0;background:transparent;color:var(--muted);font:500 14px var(--sans);padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected="true"]{background:var(--fg);color:var(--stage)}
-.cmf .stage{min-height:520px}
-.cmf .stage img{max-height:460px;width:auto}
-
-/* palette strip */
-.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
-.pal{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.pal i{display:block;height:74px;background:var(--c)}
-.pal div{padding:12px 14px}
-.pal b{display:block;font-size:14px}
-.pal span{font-family:var(--mono);font-size:12px;color:var(--muted)}
-@media (max-width:760px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* ports */
-.ports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
-.port{padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
-.port b{display:block;font-family:var(--mono);font-size:13px;font-weight:500}
-.port span{font-size:12.5px;color:var(--muted)}
-
-/* mic */
-.mic-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);gap:40px;align-items:center}
-.mic-grid .stage{padding:40px 60px}
-.mic-grid .stage img{max-height:520px;width:auto}
-@media (max-width:900px){.mic-grid{grid-template-columns:1fr}.mic-grid .stage img{max-height:380px}}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:56px}
-@media (max-width:760px){.two{grid-template-columns:1fr}}
-
-/* controls */
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
-.key{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.key .k{font-family:var(--mono);font-size:12px;color:var(--yellow);letter-spacing:.06em}
-.key b{display:block;font-size:16px;margin:4px 0 6px}
-.key p{margin:0;font-size:14px;color:var(--muted)}
-@media (max-width:900px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.leds{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.led{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
-.led i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-.led i.blink{animation:blink 1s steps(2,start) infinite}
-@keyframes blink{to{visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.led i.blink{animation:none;opacity:.5}}
-
-/* light */
-.modes{display:grid;gap:12px;margin-top:22px}
-.mode{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-.mode b{font-size:14.5px}
-.mode span{color:var(--muted);font-size:14.5px}
-@media (max-width:520px){.mode{grid-template-columns:1fr;gap:4px}}
-
-/* flow */
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 32px;padding:0;list-style:none}
-.flow li{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
-.flow li.arrow{background:none;border:0;padding:0;color:var(--yellow)}
-.gui-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:start}
-@media (max-width:900px){.gui-row{grid-template-columns:1fr}}
-.anno{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.anno li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
-.anno b{display:block;color:var(--fg);font-size:14.5px;margin-bottom:2px}
-@media (max-width:520px){.anno{grid-template-columns:1fr}}
-
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (max-width:900px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* GUI prototype frame */
-.guiframe{border-radius:22px;border:1px solid var(--line);background:var(--stage-2);padding:clamp(12px,2.2vw,24px)}
-.guiframe iframe{display:block;width:90%;margin-inline:auto;height:820px;border:0;background:transparent;color-scheme:dark}
-
-/* VR widget */
-.vr{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
-.vr-states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.vr-state{border-radius:10px;background:#3a3f48;color:#c9ced6;text-align:center;padding:8px 4px 10px;opacity:.38;transition:opacity .2s,transform .2s}
-.vr-state small{display:block;font-size:10.5px;color:#f0b429;letter-spacing:.02em}
-.vr-state b{display:block;font-family:var(--display);font-size:28px;line-height:1.1;color:#f0b429}
-.vr-state.on{opacity:1;transform:translateY(-2px);box-shadow:0 0 0 2px var(--yellow)}
-.vr-ctrl{display:flex;align-items:center;gap:18px}
-.vr-btn{width:74px;height:74px;border-radius:50%;border:2px solid #555b66;background:radial-gradient(circle at 50% 35%,#3b3f47,#1f2227);color:#e8eaee;cursor:pointer;display:grid;place-items:center;font:600 13px var(--sans);flex:none;position:relative}
-.vr-btn:active{transform:scale(.96)}
-.vr-dots{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
-.vr-dots i{width:6px;height:6px;border-radius:50%;background:#4b4f57}
-.vr-dots i.on{background:#ffd36b;box-shadow:0 0 8px #ffc72c}
-.vr-ctrl p{margin:0;font-size:14px;color:var(--muted)}
-.vr-ctrl p b{color:var(--fg)}
-
-/* scoring steps */
-.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.step .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);font-family:var(--display);font-weight:700;margin-right:10px;flex:none}
-.step header{display:flex;align-items:center;margin-bottom:12px}
-.step header div b{display:block;font-size:16px}
-.step header div span{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-@media (max-width:760px){.steps{grid-template-columns:1fr}}
-
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
-.tiles figcaption{margin-top:8px;font-size:13.5px;color:var(--fg)}
-@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* footer */
-.next{display:block;text-decoration:none;border-top:1px solid var(--line);padding-block:64px}
-.next .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.next small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
-.next b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(30px,5vw,56px);line-height:1.05;letter-spacing:-.015em}
-.next span.arrow{font-size:clamp(30px,5vw,56px);color:var(--yellow);transition:transform .2s}
-a.next:hover span.arrow{transform:translateX(8px)}
-.next.soon b{color:var(--dim)}
-footer{border-top:1px solid var(--line);background:var(--stage-2);padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
-footer .logo{font-family:var(--display);font-weight:700;font-size:24px;color:var(--yellow)}
-footer p{margin:6px 0 0;color:var(--dim);font-size:13px}
-footer .actions{display:flex;flex-wrap:wrap;gap:10px}
-
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:60;background:rgba(8,6,12,.94);display:flex;flex-direction:column;
-  padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin-bottom:10px}
-.lb button{border:0;background:#2a2333;color:var(--fg);width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
-.lb .imgbox{flex:1;min-height:0;display:grid;place-items:center}
-.lb img{max-width:100%;max-height:100%;object-fit:contain}
+/* contact */
+.contact{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--stage-2),var(--stage))}
+.contact h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,44px);letter-spacing:-.02em;margin:0 0 10px;line-height:1.12}
+.contact p{color:var(--muted);margin:0 0 28px;max-width:52ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--fg);transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--card);border-color:rgba(255,199,44,.5)}
+.btn.primary{background:var(--yellow);color:var(--yellow-ink);border-color:var(--yellow)}
+.btn.primary:hover{background:#ffd45f;color:var(--yellow-ink)}
+footer{padding:34px 0 56px;font-size:12.5px;color:var(--dim)}
+footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--fg)}
 </style>
+</head>
+<body>
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<style>
-/* shared portfolio header: same metrics as the other project pages */
-.progress-rail{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:3px;z-index:60;pointer-events:none}
-.progress-rail>i{display:block;height:100%;width:0;background:#f0b840}
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(9,11,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.11);padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));font:16px/1.7 "Noto Sans KR",-apple-system,sans-serif;color:#f3f5f8}
-.topbar-inner{max-width:1180px;margin:0 auto;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.brand-lockup{display:inline-flex;align-items:baseline;gap:12px;text-decoration:none}
-.brand-lockup b{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-size:1.05rem;letter-spacing:-.02em}
-.brand-lockup span{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-size:.72rem;letter-spacing:.14em;color:#9aa6b5}
-.nav-slots{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.nav-slots a{text-decoration:none;font-size:.82rem;color:#9aa6b5;padding:7px 13px;border-radius:999px;border:1px solid transparent;display:inline-flex;align-items:center;gap:7px}
-.nav-slots .idx{font-family:"Space Grotesk",sans-serif;font-size:.72rem;opacity:.72}
-.nav-slots .pill-soon{font-size:.68rem;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.07)}
-.nav-slots a:hover{color:#f3f5f8;border-color:rgba(255,255,255,.11)}
-.nav-slots a.is-active{color:#f3f5f8;background:rgba(240,184,64,.14);border-color:rgba(240,184,64,.45);font-weight:600}
-.nav-slots a.is-disabled{opacity:.58}
-@media(max-width:760px){.nav-slots{flex-wrap:nowrap;overflow-x:auto;max-width:100%;min-width:0;padding-bottom:8px}.nav-slots a{flex:none;white-space:nowrap}}
-</style>
-<div class="progress-rail" aria-hidden="true"><i id="progress"></i></div>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand-lockup" href="#top"><b>Portfolio</b><span>PRODUCT · UI/UX</span></a>
-    <nav class="nav-slots" aria-label="포트폴리오 프로젝트">
-      <a href="#top" class="is-active" aria-current="page"><span class="idx">01</span>PartiKon</a>
-      <a href="chorder/index.html"><span class="idx">02</span>Chorder</a>
-      <a href="thermal/index.html"><span class="idx">03</span>Thermal Headset</a>
-      <a href="sleepcare/index.html"><span class="idx">04</span>SleepCare</a>
-      <a class="is-disabled" aria-disabled="true"><span class="idx">05</span>PA System <span class="pill-soon">준비 중</span></a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>최태일</b><span>TAEIL CHOI</span></a>
+    <nav class="navlinks" aria-label="섹션 이동">
+      <a href="#projects">Projects</a>
+      <a href="#profile">Profile</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<header id="top">
-  <div class="hero"><video id="hero-video" src="vid/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="어둠 속에서 PartiKon의 디스플레이와 RGB 라이트가 차례로 켜지는 영상"></video><a class="scroll-cue" href="#story">Scroll<i></i></a></div>
-  <div class="wrap intro" id="story">
-    <div class="kicker">Home Karaoke Party Speaker</div>
-    <h1>Party Up!<br>Beats &amp; Balloons!</h1>
-    <p class="lede">10인치 터치 디스플레이, 무선 마이크 2개, 몸체를 감싸는 RGB 라이트를 갖춘 가정용 가라오케 파티 스피커입니다. 노래를 틀고, 보컬을 지우고, AI가 매기는 퍼포먼스 점수까지 한 대에서 이어집니다.</p>
-    <div class="actions">
-      <a class="cta" href="#gui">GUI 프로토타입 열기 ↓</a>
-    </div>
-  </div>
-</header>
+<main id="top">
 
-<main>
-<!-- OVERVIEW -->
-<section class="s" id="overview">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Product Overview</div>
-      <h2>얼굴이 있는 스피커</h2>
-      <p>트위터 링이 눈, LED 바가 입처럼 보이는 상단부 위에 디스플레이가 올라앉고, 아래 몸통에는 8인치 우퍼가 자리합니다. 상판에는 마이크 수납부와 컨트롤 패널을 모았습니다.</p>
-    </div>
-    <div class="ov">
-      <figure class="stage">
-        <img class="zoomable" src="img/front-small.webp" alt="PartiKon 정면 렌더링" width="861" height="1387">
-      </figure>
-      <figure class="stage bleed">
-        <img class="zoomable" src="img/topview.webp" alt="디스플레이를 세운 PartiKon 상판 클로즈업" width="1500" height="1404">
-      </figure>
-    </div>
-    <div class="cards">
-      <div class="card"><b>Tweeter</b><span>2.5″ SPK × 4 / RGB Light Ring</span></div>
-      <div class="card"><b>LED Bar</b><span>RGB Motion</span></div>
-      <div class="card"><b>Woofer</b><span>8″ SPK × 1 / RGB Light Ring</span></div>
-      <div class="card"><b>Display</b><span>10″ LCD · Android Launcher UI</span></div>
-      <div class="card"><b>Camera</b><span>1280 × 800</span></div>
-      <div class="card"><b>Display Hinge</b><span>180° 회전</span></div>
-      <div class="card"><b>Mic</b><span>2.4 GHz Wireless × 2</span></div>
-      <div class="card"><b>Finish</b><span>Fabric · Controller Panel</span></div>
-    </div>
-  </div>
-</section>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PRODUCT / UI·UX DESIGNER</p>
+      <h1>Product / UI·UX Designer
+        <span class="sub">Device UX / HMI / Product Experience Designer</span>
+      </h1>
+      <p class="lead">제품디자인과 GUI를 통합적으로 설계하며, 하드웨어와 소프트웨어가 만나는 사용자 경험을 실제 개발 관점에서 구체화하는 디자이너입니다.</p>
+      <p class="body">저는 제품의 외형만 만드는 디자이너가 아니라, 제품을 사용하는 방식과 화면을 통해 인지하는 흐름까지 함께 설계합니다. 이 사이트에는 디바이스와 GUI가 결합된 제품 경험을 중심으로, 문제 정의부터 인터랙션 구조, 시각화, 상태 전달, 개발 연동 문서화까지 확장된 디자인 역할을 프로젝트별로 정리했습니다.</p>
 
-<!-- DESIGN / CMF -->
-<section class="s cmf" id="design">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Form &amp; CMF</div>
-      <h2>레드 패브릭과 블랙 텍스처</h2>
-      <p>손이 닿는 몸통은 Pantone 1805C 레드 패브릭으로 감싸고, 구조부는 몰드 텍스처 블랙 ABS로 정리했습니다. 정면 패브릭을 벗기면 반투명 PC 디퓨저 링과 바가 드러납니다.</p>
+      <dl class="stats">
+        <div class="stat"><dt>PROJECT YEARS</dt><dd>2007 — 현재<small>가전·오디오·헬스케어 프로젝트</small></dd></div>
+        <div class="stat"><dt>ROLE</dt><dd>Design Lead<small>Product Design 100% / GUI·UX Design 100%</small></dd></div>
+        <div class="stat"><dt>FOCUS</dt><dd>Device + GUI<small>물리 인터페이스와 화면 흐름의 통합 설계</small></dd></div>
+      </dl>
     </div>
-    <div class="tabs" role="tablist" aria-label="외관 보기">
-      <button role="tab" id="t-front" aria-selected="true" aria-controls="cmf-panel" data-view="front">Front</button>
-      <button role="tab" id="t-inner" aria-selected="false" aria-controls="cmf-panel" data-view="inner">Front (Inner)</button>
-      <button role="tab" id="t-back" aria-selected="false" aria-controls="cmf-panel" data-view="back">Back</button>
-    </div>
-    <div class="split" id="cmf-panel" role="tabpanel">
-      <figure class="stage"><img id="cmf-img" class="zoomable" src="img/front.webp" alt="정면" width="861" height="1387"></figure>
-      <ul class="spec" id="cmf-list"></ul>
-    </div>
+  </section>
 
-    <div class="palette">
-      <div class="pal" style="--c:var(--fabric)"><i></i><div><b>Red · Fabric Finish</b><span>Pantone 1805C</span></div></div>
-      <div class="pal" style="--c:#1a1a1c"><i></i><div><b>Black</b><span>ABS + Mold texture</span></div></div>
-      <div class="pal" style="--c:var(--coolgray)"><i></i><div><b>Gray · Silk Printing</b><span>Pantone Cool Gray 11C</span></div></div>
-      <div class="pal" style="--c:var(--g429)"><i></i><div><b>Metallic Silver / Gray</b><span>Pantone 429C</span></div></div>
-    </div>
-
-    <div class="split rev" style="margin-top:96px">
-      <div>
-        <p class="sub">Rear Power &amp; I/O Ports</p>
-        <h3>후면 단자부</h3>
-        <p style="color:var(--muted);margin:0">고무 포트 커버(Silicone/TPE) 안쪽에 입출력 단자를 한 판에 모았습니다. 단자 표기는 Cool Gray 11C 실크 인쇄, 충전 표시는 반투명 PC 라이트 파이프입니다.</p>
-        <div class="ports">
-          <div class="port"><b>AUX OUT</b><span>음향 출력</span></div>
-          <div class="port"><b>MIC IN</b><span>유선 마이크</span></div>
-          <div class="port"><b>GUITAR IN</b><span>악기 입력</span></div>
-          <div class="port"><b>HDMI OUT</b><span>화면 미러링</span></div>
-          <div class="port"><b>UPGRADE</b><span>USB-C</span></div>
-          <div class="port"><b>LAN</b><span>유선 네트워크</span></div>
-          <div class="port"><b>USB</b><span>USB 플레이어</span></div>
-          <div class="port"><b>CHG</b><span>충전 LED</span></div>
-          <div class="port"><b>POW</b><span>220V~</span></div>
-        </div>
-        <p class="note">* 단자 패널(Black ABS)은 기성품 단자 적용을 검토 중입니다.</p>
+  <section id="projects">
+    <div class="wrap">
+      <div class="shead">
+        <span class="dot" aria-hidden="true"></span>
+        <h2>Projects</h2>
+        <p>각 프로젝트 페이지에서 외형·CMF·단자 사양부터 GUI 흐름과 상태 전달 규칙까지 확인할 수 있습니다.</p>
       </div>
-      <figure class="stage flat" style="padding:0;min-height:0;align-self:center"><img class="zoomable" src="img/rear-ports.webp" alt="후면 전원 및 입출력 단자 클로즈업" width="1600" height="1152" style="max-height:none;width:100%;height:auto;display:block"></figure>
-    </div>
-  </div>
-</section>
 
-<!-- DISPLAY -->
-<section class="s" id="display">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Display</div>
-      <h2>세우고, 돌리고, 미러링하는 10인치</h2>
-      <p>광학 본딩 LCD에 멀티 터치를 더했고, HDMI로 큰 TV에 같은 화면을 띄울 수 있습니다. 상단 베젤에는 퍼포먼스 스코어용 카메라가 들어갑니다.</p>
-    </div>
-    <div class="split">
-      <figure class="stage" style="padding-bottom:0;place-items:end center"><img class="zoomable" src="img/display-render.webp" alt="상판에서 세워진 디스플레이 렌더링" width="1300" height="1217" style="max-height:none;width:min(100%,520px);height:auto;display:block"></figure>
-      <ul class="spec">
-        <li><span>Panel</span><span class="v">10″ LCD<span class="m">Optically Bonded LCD</span></span></li>
-        <li><span>Interface</span><span class="v">LVDS<span class="m">1280 × 800, HD</span></span></li>
-        <li><span>Input / Output</span><span class="v">Multi Touch<span class="m">HDMI Output (Mirroring)</span></span></li>
-        <li><span>Camera</span><span class="v">1280 × 800<span class="m">상단 베젤 중앙</span></span></li>
-        <li><span>Cover Glass</span><span class="v">Custom Cut Line<span class="m">Black Silk Printing · Tempered Glass Lens</span></span></li>
-        <li><span>Hinge</span><span class="v">180° Rotating Hinge<span class="m">Feasibility Review</span></span></li>
-        <li><span>Software</span><span class="v">Launcher UI<span class="m">Android</span></span></li>
-      </ul>
-    </div>
-  </div>
-</section>
+      <div class="cards">
+        <a class="card" href="partikon/index.html">
+          <div class="thumb"><span class="year">2026</span><img src="img/cover-partikon.jpg" alt="PartiKon 가정용 노래방 엔터테인먼트 기기 정면" loading="lazy"></div>
+          <div class="body">
+            <span class="kind">Karaoke Entertainment Device</span>
+            <h3>PartiKon</h3>
+            <p>사용자의 노래와 움직임을 함께 인식해, 퍼포먼스를 실시간 점수 피드백으로 연결하는 가정용 노래방 엔터테인먼트 기기.</p>
+            <div class="meta"><b>Product 100% / GUI·UX 100%</b><span class="go">프로젝트 보기 →</span></div>
+          </div>
+        </a>
 
-<!-- GUI -->
-<section class="s" id="gui">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Display GUI</div>
-      <h2>전원을 켜면, 바로 무대</h2>
-      <p>아래 화면은 실제 GUI 프로토타입이에요. 화면 속 버튼을 눌러 부팅, 홈, 메뉴와 설정, 노래와 점수 확인까지 직접 눌러 보세요. 아래 목록에서 원하는 화면으로 바로 이동할 수도 있어요.</p>
-    </div>
-    <div class="guiframe">
-      <iframe id="gui-frame" src="gui/index.html" title="PartiKon GUI 프로토타입" loading="lazy" scrolling="no"></iframe>
-    </div>
-  </div>
-</section>
+        <a class="card" href="chorder/index.html">
+          <div class="thumb"><span class="year">2024</span><img src="chorder/images/design-angle.jpg" alt="CHORDER 사운드바 각도 컷" loading="lazy"></div>
+          <div class="body">
+            <span class="kind">Emotion AI Sound System</span>
+            <h3>CHORDER</h3>
+            <p>영상의 감정 변화에 맞춰 사운드를 조율하는 AI 기반 몰입형 사운드 디자인. 실시간 화면 분석으로 감정 클래스별 튜닝을 제공합니다.</p>
+            <div class="meta"><b>Product Experience Design 100%</b><span class="go">프로젝트 보기 →</span></div>
+          </div>
+        </a>
 
-<!-- MIC -->
-<section class="s" id="mic">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Microphone</div>
-      <h2>손에 쥐는 리모컨</h2>
-      <p>2.4 GHz 무선 마이크 손잡이에 볼륨과 보컬 리무버 키를 넣어, 노래하는 사람이 본체로 돌아가지 않고 조작할 수 있게 했습니다. 바닥의 금도금 접점으로 본체에 꽂아 충전합니다.</p>
-    </div>
-    <div class="mic-grid">
-      <ul class="spec">
-        <li><span>Volume Key</span><span class="v">+ / −</span></li>
-        <li><span>Function Key</span><span class="v">V.R<span class="m">Vocal Remover</span></span></li>
-        <li><span>Power Key</span><span class="v">ON / OFF</span></li>
-        <li><span>LED Light Pipe</span><span class="v">translucent PC</span></li>
-        <li><span>Keypad</span><span class="v">Black<span class="m">Silicone Rubber Keypad</span></span></li>
-      </ul>
-      <figure class="stage"><img class="zoomable" src="img/mic.webp" alt="PartiKon 무선 마이크 렌더링" width="527" height="2055"></figure>
-      <ul class="spec">
-        <li><span>Head</span><span class="v">Black<span class="m">Steel Mesh Grille · Mic Grille Ring</span></span></li>
-        <li><span>Body</span><span class="v">Metallic Silver<span class="m">ABS + Painted</span><span class="sw" style="--c:var(--g429)">Pantone 429C</span></span></li>
-        <li><span>Logo</span><span class="v">Gray<span class="m">Silk Printing</span><span class="sw" style="--c:var(--coolgray)">Cool Gray 11C</span></span></li>
-        <li><span>Bottom</span><span class="v">Gold<span class="m">Charging Contact Pad · Plated / Polished</span></span></li>
-      </ul>
-    </div>
-  </div>
-</section>
+        <a class="card" href="thermal/index.html">
+          <div class="thumb"><span class="year">2021</span><img src="thermal/media/cover.jpg" alt="체온 모니터링 헤드셋 외관" loading="lazy"></div>
+          <div class="body">
+            <span class="kind">Healthcare Wearable + GUI</span>
+            <h3>체온 모니터링 헤드셋</h3>
+            <p>실시간 온도 측정과 발열 알람 기능을 결합한 헬스케어 웨어러블 디바이스. 개인용 위젯과 그룹관리 프로그램 GUI를 함께 설계했습니다.</p>
+            <div class="meta"><b>Product 100% / GUI·UX 100%</b><span class="go">프로젝트 보기 →</span></div>
+          </div>
+        </a>
 
-<!-- KARAOKE -->
-<section class="s" id="karaoke">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Karaoke Mode <i>/</i> Vocal Remover</div>
-      <h2>원곡이 반주로 바뀌는 순간</h2>
-    </div>
-    <ol class="flow"><li>뮤직 앱 재생</li><li class="arrow" aria-hidden="true">→</li><li>V.R 기능 활성화</li><li class="arrow" aria-hidden="true">→</li><li>가라오케 모드 시작</li></ol>
-    <div class="split match vrm">
-      <figure><div class="shot"><img class="zoomable" src="img/gui-vr.webp" alt="뮤직 앱 재생 화면 위에 Vocal Remover 3 팝업" width="883" height="551"></div>
-        <figcaption><b>V.R 기능 화면 표시</b> · 화면 하단 중앙에 팝업 모션으로 단계가 뜹니다.</figcaption></figure>
-      <div class="vr" aria-label="보컬 리무버 단계 체험">
-        <div>
-          <h3>V.R 키를 눌러 보세요</h3>
-          <p style="margin:0;color:var(--muted);font-size:14.5px">누를 때마다 1 → 2 → 3 → Off 순서로 돌아가고, 버튼 위 LED 점이 단계 수만큼 켜집니다. 본체 버튼과 마이크 버튼 모두 같은 동작입니다.</p>
-        </div>
-        <div class="vr-states" id="vr-states">
-          <div class="vr-state" data-s="1"><small>Vocal Remover</small><b>1</b></div>
-          <div class="vr-state" data-s="2"><small>Vocal Remover</small><b>2</b></div>
-          <div class="vr-state" data-s="3"><small>Vocal Remover</small><b>3</b></div>
-          <div class="vr-state on" data-s="0"><small>Vocal Remover</small><b>Off</b></div>
-        </div>
-        <div class="vr-ctrl">
-          <button class="vr-btn" id="vr-btn" type="button" aria-label="V.R 키 누르기"><span class="vr-dots" id="vr-dots"><i></i><i></i><i></i></span>V.R</button>
-          <p id="vr-msg"><b>Off</b> · 보컬 리무버 꺼짐</p>
+        <a class="card" href="sleepcare/index.html">
+          <div class="thumb"><span class="year">2018</span><img src="sleepcare/img/band-main.jpg" alt="수면케어 헤드밴드 착용 이미지" loading="lazy"></div>
+          <div class="body">
+            <span class="kind">Sleep Care Device + App</span>
+            <h3>SleepCare</h3>
+            <p>RBS 음향 유도와 컨디션 케어를 위한 헬스케어 제품 콘셉트 디자인. 수면 분석과 뇌파 시각화까지 앱 GUI 흐름으로 연결했습니다.</p>
+            <div class="meta"><b>Product &amp; GUI Design 100%</b><span class="go">프로젝트 보기 →</span></div>
+          </div>
+        </a>
+
+        <div class="card soon" aria-disabled="true">
+          <div class="thumb"><span class="soon-badge">준비 중</span>05</div>
+          <div class="body">
+            <span class="kind" style="color:var(--muted)">Audio Broadcast Equipment + Touch UI</span>
+            <h3>PA System</h3>
+            <p>10인치 터치스크린 기반 장비 UI와 제품 외형을 함께 고려한 통합 설계. 실제 장비 조작 맥락에 맞춰 버튼 그래픽과 상태 표현을 구성했습니다.</p>
+            <div class="meta"><b>Equipment Design / Touch UI</b><span style="color:var(--dim)">2020 · 페이지 준비 중</span></div>
+          </div>
         </div>
       </div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<!-- CONTROLS -->
-<section class="s" id="controls">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Physical Buttons</div>
-      <h2>상판 컨트롤 패널</h2>
-      <p>전원, 탐색, 기능, 볼륨을 네 그룹으로 나눠 한 줄에 배치했습니다. 기능 키 위의 점 LED가 보컬 리무버 단계와 스코어 모드를 알려 줍니다.</p>
-    </div>
-    <figure class="stage flat" style="padding:40px 24px"><img class="zoomable" style="border-radius:18px" src="img/control-panel.webp" alt="상판 컨트롤 패널: Pow, Home, Retune, Menu, V.R, P.Score, Vol 버튼과 Mic 1, Mic 2 충전 LED" width="1700" height="530"></figure>
-    <div class="keys">
-      <div class="key"><div class="k">POWER</div><b>Power Key</b><p>ON / OFF</p></div>
-      <div class="key"><div class="k">NAVIGATION</div><b>Navigation Key</b><p>Home · Return · Menu</p></div>
-      <div class="key"><div class="k">FUNCTION</div><b>Function Key</b><p>V.R (Vocal Remover)<br>P.Score (Performance Score)</p></div>
-      <div class="key"><div class="k">VOLUME</div><b>Volume Key</b><p>+ / −</p></div>
-    </div>
-    <div class="split" style="margin-top:40px;align-items:start">
-      <div>
-        <h3>마이크 충전 LED (Mic 1 / Mic 2)</h3>
-        <div class="leds">
-          <span class="led"><i style="--c:var(--bad)"></i>빨강 · 충전 중</span>
-          <span class="led"><i class="blink" style="--c:var(--bad)"></i>빨강 깜빡임 · 오류</span>
-          <span class="led"><i style="--c:var(--ok)"></i>초록 · 충전 완료</span>
+  <section id="profile">
+    <div class="wrap">
+      <div class="profile">
+        <div class="left">
+          <p class="eyebrow" style="margin-bottom:16px">PROFILE</p>
+          <h2>형태와 화면을<br>같은 언어로 설계합니다</h2>
+          <p>제품을 사용하는 순간에는 손이 먼저 움직이고, 눈이 그 결과를 확인합니다. 그래서 물리 버튼의 위치와 화면의 상태 표시는 따로 설계할 수 없다고 생각합니다.</p>
+          <p>본 포트폴리오의 모든 프로젝트는 외형·CMF·단자 사양과 GUI 구조를 한 흐름으로 정리했고, 개발 단계에서 확인해야 하는 기준값과 상태 규칙까지 문서에 남기는 방식으로 진행했습니다.</p>
         </div>
-      </div>
-      <ul class="spec">
-        <li><span>Keypad</span><span class="v">Black / Gray (Silk)<span class="m">Silicone Rubber Keypad + Silk Printing</span><span class="sw" style="--c:var(--g429)">Pantone 429C</span></span></li>
-        <li><span>Key Label</span><span class="v">White (Silk)<span class="m">Silk Printing</span></span></li>
-        <li><span>LED</span><span class="v">Indicator · Light Pipe<span class="m">translucent PC</span></span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- LIGHT -->
-<section class="s" id="light">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">RGB Ring Light Control</div>
-      <h2>음악에 맞춰 숨 쉬는 빛</h2>
-      <p>정면의 RGB LED 디퓨저 링과 바는 메뉴의 Light 옵션에 따라 컬러, 밝기, 모션이 바뀝니다. 미리 프로그래밍된 라이트 옵션 중에서 고릅니다.</p>
-    </div>
-    <div class="split match lm">
-      <figure class="stage"><img class="zoomable" src="img/front-inner.webp" alt="패브릭을 벗긴 정면 내부: RGB LED 디퓨저 바와 링" width="863" height="1395" style="max-height:440px;width:auto"></figure>
-      <div>
-        <div class="shot"><img class="zoomable" src="img/gui-light.webp" alt="메뉴 Light 화면: 라이트 옵션 선택" width="898" height="561"></div>
-        <div class="modes">
-          <div class="mode"><b>평상시</b><span>설정한 라이트 옵션의 컬러와 모션</span></div>
-          <div class="mode"><b>음원 재생 시</b><span>저음·고음과 박자에 따라 밝기와 모션 적용</span></div>
-          <div class="mode"><b>전원 · 기능 동작 시</b><span>동작마다 정해진 컬러 라이팅과 모션</span></div>
-        </div>
+        <dl class="scope">
+          <div><dt>PRODUCT FORM &amp; CMF</dt><dd><b>조형·소재·컬러</b> — 제품 콘셉트, 폼 스터디, CMF 방향, 패브릭·몰드 텍스처·실크 인쇄 등 마감 사양 정의</dd></div>
+          <div><dt>DEVICE UX / HMI</dt><dd><b>물리 인터페이스</b> — 버튼·LED·충전 접점 등 조작부 배치와 상태 표시 규칙 설계</dd></div>
+          <div><dt>GUI · INTERACTION</dt><dd><b>화면 흐름</b> — 정보 구조, 인터랙션, 시각화, 상태 전달, 런처 UI와 프로토타입</dd></div>
+          <div><dt>DESIGN DOCUMENTATION</dt><dd><b>개발 연동</b> — 부품·단자 사양, 판톤 컬러, 측정 기준 등 개발 핸드오프 문서화</dd></div>
+        </dl>
       </div>
     </div>
-    <p class="note">* 라이트 옵션 구성은 추후 개발 단계에서 결정합니다. 기존 개발 프로그래밍 활용도 함께 검토합니다.</p>
-  </div>
-</section>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">CONTACT</p>
+      <h2>최태일</h2>
+      <p>제품디자인 &amp; GUI UX 디자인</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:makrow@naver.com">makrow@naver.com</a>
+      </div>
+    </div>
+  </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <div>
-      <div class="logo">PartiKon</div>
-      <p>Design · GUI Spec 참고자료 · Design Lead (Product Design 100% / GUI·UX Design 100%)</p>
-    </div>
+    <span>© 2026 최태일 · Product / UI·UX Designer</span>
   </div>
 </footer>
-
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
-  <div class="bar"><span id="lb-cap"></span><button id="lb-x" aria-label="닫기">✕</button></div>
-  <div class="imgbox"><img id="lb-img" alt=""></div>
-</div>
-
-<script>
-// CMF tabs
-const CMF={
-  front:{img:"img/front.webp",w:861,h:1387,alt:"정면",rows:[
-    ["Display Housing","Black","ABS + Mold texture"],
-    ["Upper Body","Red (Fabric Finish)","HIPS/ABS + Fabric","1805C"],
-    ["Neck","Black","ABS + Mold texture"],
-    ["Lower Body","Red (Fabric Finish)","HIPS/ABS + Fabric","1805C"],
-    ["Base","Black","ABS + Mold texture"]]},
-  inner:{img:"img/front-inner.webp",w:863,h:1395,alt:"정면 내부",rows:[
-    ["Display","Black Silk Printing","Tempered Glass Lens · 10″ LCD (Optically Bonded)"],
-    ["Upper Frame","Black","ABS"],
-    ["LED Bar","RGB LED Diffuser Bar","translucent PC"],
-    ["LED Ring","RGB LED Diffuser Ring","translucent PC"],
-    ["Woofer Enclosure","Black","MDF + PVC Film"],
-    ["Feet","Black","TPE Anti-slip Feet"]]},
-  back:{img:"img/back.webp",w:873,h:1403,alt:"후면",rows:[
-    ["Display Back","Black","ABS + Mold texture"],
-    ["Rear Body","Black","ABS + Mold texture"],
-    ["Port Cover","Black (Rubber)","Silicone / TPE"]]}
-};
-const cmfImg=document.getElementById("cmf-img"),cmfList=document.getElementById("cmf-list");
-function cmf(v){const d=CMF[v];cmfImg.src=d.img;cmfImg.width=d.w;cmfImg.height=d.h;cmfImg.alt=d.alt+" 렌더링";
-  cmfList.innerHTML=d.rows.map(r=>`<li><span>${r[0]}</span><span class="v">${r[1]}<span class="m">${r[2]}</span>${r[3]?`<span class="sw" style="--c:var(--fabric)">Pantone ${r[3]}</span>`:""}</span></li>`).join("");}
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-selected",x===b));cmf(b.dataset.view);}));
-cmf("front");
-
-// VR widget
-const seq=[0,1,2,3],msgs={0:"<b>Off</b> · 보컬 리무버 꺼짐",1:"<b>Vocal Remover 1</b> · LED 점 1개",2:"<b>Vocal Remover 2</b> · LED 점 2개",3:"<b>Vocal Remover 3</b> · LED 점 3개"};
-let vr=0;
-document.getElementById("vr-btn").addEventListener("click",()=>{vr=(vr+1)%4;
-  document.querySelectorAll(".vr-state").forEach(s=>s.classList.toggle("on",+s.dataset.s===vr));
-  document.querySelectorAll("#vr-dots i").forEach((d,i)=>d.classList.toggle("on",i<vr));
-  document.getElementById("vr-msg").innerHTML=msgs[vr];});
-
-// GUI prototype iframe: 프로토타입이 알려 주는 높이에 맞춥니다
-addEventListener("message",e=>{const f=document.getElementById("gui-frame");
-  if(f&&e.source===f.contentWindow&&e.data&&typeof e.data.partikonGuiHeight==="number")f.style.height=e.data.partikonGuiHeight+"px";});
-
-// GUI 프로토타입: 이 섹션으로 처음 이동하거나 "GUI 프로토타입 열기" 버튼으로 이동하면 인트로부터 재생합니다
-(function(){const gf=document.getElementById("gui-frame");if(!gf)return;
-  let loaded=false,want=false,seen=false,viaBtn=false;
-  const restart=()=>{try{gf.contentWindow.postMessage({partikonGuiRestart:true},"*")}catch(e){}};
-  gf.addEventListener("load",()=>{loaded=true;if(want){want=false;restart();}});
-  document.querySelectorAll('a[href="#gui"]').forEach(a=>a.addEventListener("click",()=>{viaBtn=true;}));
-  new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;
-    if(!seen||viaBtn){seen=true;viaBtn=false;loaded?restart():(want=true);}}),{threshold:.25}).observe(gf.parentElement);
-})();
-
-// lightbox
-const lb=document.getElementById("lb"),lbi=document.getElementById("lb-img");
-document.addEventListener("click",e=>{const im=e.target.closest("img.zoomable");if(!im)return;
-  lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;document.getElementById("lb-cap").textContent=im.alt;lb.hidden=false;document.getElementById("lb-x").focus();});
-const closeLb=()=>{lb.hidden=true;lbi.removeAttribute("src");};
-document.getElementById("lb-x").onclick=closeLb;
-lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("imgbox"))closeLb();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)closeLb();});
-
-// hero video: 동작 줄이기 설정이면 자동 재생하지 않고 포스터만 보여 줍니다
-(function(){const v=document.getElementById("hero-video");if(!v)return;
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}
-  else{const r=v.play();r&&r.catch&&r.catch(()=>{});}})();
-// reading progress
-const bar=document.getElementById("progress");
-const prog=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+"%";};
-addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);prog();
-</script>
-
-</body></html>
+</body>
+</html>
