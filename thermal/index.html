@@ -1015,28 +1015,19 @@
       .ul-divider { display: none; }
     }
   
-    /* ---- Hero: video backs the title; text laid over a left-weighted scrim ---- */
+    /* ---- Hero: video on top, title block below (same as Chorder) ---- */
     body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 70; }
-    .hero-media { height: auto; min-height: clamp(560px, 84vh, 820px); display: flex; align-items: center; isolation: isolate; }
-    .hero-media video { position: absolute; inset: 0; height: 100%; object-position: 68% 30%; opacity: 1; z-index: -2; }
-    .hero-media::after { z-index: -1;
-      background:
-        linear-gradient(90deg, rgba(9,11,16,0.93) 0%, rgba(9,11,16,0.78) 34%, rgba(9,11,16,0.18) 68%, rgba(9,11,16,0.05) 100%),
-        linear-gradient(180deg, rgba(9,11,16,0.35) 0%, rgba(9,11,16,0) 30%, rgba(9,11,16,0.55) 78%, var(--bg) 100%); }
-    .hero-inner { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 96px max(18px, env(safe-area-inset-right, 0px)) 150px max(18px, env(safe-area-inset-left, 0px)); }
-    .hero-inner h1 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); line-height: 1.06; letter-spacing: -0.035em; text-shadow: 0 2px 30px rgba(0,0,0,0.45); }
-    .hero-inner h1 em { font-style: normal; color: var(--accent); }
-    .hero-name { margin-top: 18px; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: -0.02em; }
-    .hero-inner .editorial-lead { margin-top: 10px; max-width: 34em; color: rgba(243,245,248,0.84); }
-    .hero-inner .btn-ghost { background: rgba(9,11,16,0.45); border-color: rgba(255,255,255,0.28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-    .hero-foot { position: absolute; left: 0; right: 0; bottom: 78px; }
-    .hero-foot .in { max-width: var(--max-w); margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px)); display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
-    .hero-media .hero-foot .vbtn { position: static; width: 38px; height: 38px; }
+    .editorial-head h1 em { font-style: normal; color: var(--accent); }
+    .hero-name { margin: 18px 0 0; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: -0.02em; }
+    .editorial-head .editorial-lead { margin-top: 10px; max-width: 50%; }
+    .cta-row .role-pill { margin-left: auto; }
+    .hero-foot { position: absolute; right: max(22px, env(safe-area-inset-right, 0px)); bottom: 22px; z-index: 4; }
+    @media (max-width: 920px) { .editorial-head .editorial-lead { max-width: none; } .cta-row .role-pill { margin-left: 0; } }
     .scene { display: flex; align-items: center; gap: 12px; font-family: var(--font-label); font-size: 0.78rem; color: rgba(243,245,248,0.9); background: rgba(9,11,16,0.55); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 7px 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .scene .bars { display: flex; gap: 4px; }
     .scene .bars i { width: 18px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.25); }
     .scene .bars i.on { background: var(--accent); }
-    .spec-bar { position: relative; z-index: 3; margin-top: -48px; }
+    .spec-bar { margin-top: 34px; }
     .spec-cell { min-width: 0; }
     /* sensor still: light studio background cropped from the product render */
     /* sensor panel: title floats over the still, specs sit underneath in a tight list */
@@ -1048,16 +1039,11 @@
     .sensor-bottom { padding-top: 0; margin-top: 12px; }
     .sensor-bottom .spec { margin-top: 0 !important; gap: 4px 18px; font-size: 0.84rem; }
     @media (max-width: 960px) {
-      .hero-media::after { background: linear-gradient(180deg, rgba(9,11,16,0.72) 0%, rgba(9,11,16,0.55) 45%, var(--bg) 100%); }
       .spec-cell { border-bottom: 1px solid var(--line); }
       .spec-cell:nth-child(2n) { border-right: 0; }
       .spec-cell:last-child { grid-column: 1 / -1; border-bottom: 0; }
     }
-    @media (max-width: 680px) {
-      .hero-inner { padding-top: 64px; padding-bottom: 170px; }
-      .hero-foot { bottom: 70px; }
-      .hero-foot .in { justify-content: space-between; }
-    }
+    @media (max-width: 680px) { .hero-foot { display: none; } }
 
     /* ---- Design concept chapter ---- */
     .concept-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
@@ -1103,7 +1089,17 @@
       <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-label="콜센터에서 체온모니터링 헤드셋을 착용하고 상담하는 장면, 센서 작동과 이어컵 내부 구조, 모니터링 화면이 이어지는 콘셉트 영상">
         <source src="media/hero.mp4" type="video/mp4">
       </video>
-      <div class="hero-inner" id="editorial">
+        <button type="button" class="vbtn" id="heroVideoBtn" aria-label="배경 영상 일시정지">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+      <a class="scroll-cue" href="#editorial">SCROLL</a>
+      <div class="hero-foot"><div class="in">
+        <div class="scene"><span class="bars" id="sceneBars"><i></i><i></i><i></i><i></i></span><span id="sceneLabel">상담 현장 착용</span></div>
+      </div></div>
+    </div>
+
+    <div class="wrap">
+      <section class="editorial-head" id="editorial">
         <p class="kicker">WEARABLE · HEALTHCARE · DIRAGIC 2021</p>
         <h1>Stay Safe!<br><em>Thermal Headset</em> GUI!</h1>
         <p class="hero-name">체온모니터링 헤드셋</p>
@@ -1114,17 +1110,9 @@
         <div class="cta-row">
           <a class="btn-primary" href="#headset">위젯 시뮬레이터 보기 ↗</a>
           <a class="btn-ghost" href="#manager">관리자 대시보드 ↓</a>
+          <span class="role-pill">Product &amp; GUI Design 100%</span>
         </div>
-      </div>
-      <div class="hero-foot"><div class="in">
-        <div class="scene"><span class="bars" id="sceneBars"><i></i><i></i><i></i><i></i></span><span id="sceneLabel">상담 현장 착용</span></div>
-        <button type="button" class="vbtn" id="heroVideoBtn" aria-label="배경 영상 일시정지">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-        </button>
-      </div></div>
-    </div>
-
-    <div class="wrap">
+      </section>
       <div class="spec-bar" role="region" aria-label="핵심 사양">
           <div class="spec-cell"><b>IR Sensor</b><span>Thermopile &amp; 광학장치</span></div>
           <div class="spec-cell"><b>34.4~42.2℃</b><span>측정 범위 (0.1℃ 단위)</span></div>
