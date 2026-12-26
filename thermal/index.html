@@ -1,0 +1,1571 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>체온모니터링 헤드셋</title>
+<meta name="claude:search" content="체온 모니터링 헤드셋과 그룹관리 프로그램 GUI 디자인 포트폴리오. 상담원 영상이 배경으로 흐르고 문구가 올라간 다크 첫 화면, 체온 슬라이더로 Normal과 Danger 전환을 체험하는 위젯, 20명 관리자 대시보드와 User List, Event List, 설정 탭, 발열자 알람 시뮬레이션. 웨어러블 헬스케어 UI 케이스 스터디.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+    /* ==========================================================================
+       PartiKon-aligned Dark Editorial Portfolio Shell (Thermal Monitoring Headset)
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+      --bg: #090b10;
+      --bg-elev: #10141d;
+      --surface: #151c27;
+      --fg: #f3f5f8;
+      --muted: #9aa6b5;
+      --line: rgba(255, 255, 255, 0.11);
+      --accent: #f0b840;
+      --accent-blue: #4ea1f3;
+      --accent-ink: #120e04;
+      --accent-soft: rgba(240, 184, 64, 0.14);
+      --steel: #6791b2;
+      --steel-soft: rgba(103, 145, 178, 0.16);
+      --danger: #d96b7c;
+      --amber: #f1c15d;
+      --grey: #6b7683;
+      --max-w: 1180px;
+      --font-body: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-label: "Space Grotesk", "Noto Sans KR", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, video { max-width: 100%; display: block; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Top scroll progress rail */
+    .progress-rail {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .progress-rail > i { display: block; height: 100%; width: 0%; background: var(--accent); }
+
+    /* Global Top Bar */
+    .topbar {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding-left: max(18px, env(safe-area-inset-left, 0px));
+      padding-right: max(18px, env(safe-area-inset-right, 0px));
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+    .brand-lockup b { font-family: var(--font-label); font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-lockup span { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+    .nav-slots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-slots a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .nav-slots a .idx { font-family: var(--font-label); font-size: 0.72rem; opacity: 0.72; }
+    .nav-slots a .pill-soon { font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--muted); }
+    .nav-slots a:hover { color: var(--fg); border-color: var(--line); }
+    .nav-slots a.is-active { color: var(--fg); background: var(--accent-soft); border-color: rgba(240, 184, 64, 0.45); font-weight: 600; }
+    .nav-slots a.is-disabled { opacity: 0.58; }
+
+    /* Hero video dissolving into dark canvas */
+    .hero-media {
+      position: relative;
+      width: 100%;
+      height: clamp(340px, 50vh, 560px);
+      overflow: hidden;
+      background: #06080c;
+    }
+    .hero-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+      opacity: 0.88;
+    }
+    .hero-media .vbtn {
+      position: absolute;
+      right: 22px;
+      top: 20px;
+      z-index: 4;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(9, 11, 16, 0.6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .hero-media .vbtn:hover { background: rgba(9, 11, 16, 0.85); }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(9, 11, 16, 0.3) 0%, rgba(9, 11, 16, 0.12) 44%, var(--bg) 100%),
+        radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(9, 11, 16, 0.68) 100%);
+      pointer-events: none;
+    }
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: rgba(243, 245, 248, 0.82);
+      text-decoration: none;
+    }
+    .scroll-cue::after { content: ""; width: 1px; height: 26px; background: linear-gradient(180deg, var(--accent), transparent); }
+
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px));
+      padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+
+    /* Editorial Intro */
+    .editorial-head { padding-top: 24px; }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+    h1 { margin: 0; font-size: clamp(2.1rem, 5.2vw, 3.5rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.12; }
+    .editorial-lead { margin: 18px 0 0; max-width: 56ch; font-size: 1.02rem; color: var(--muted); font-weight: 300; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn-primary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); color: var(--fg); border-color: var(--line); }
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.3); }
+
+    /* 5-Column Spec Strip */
+    .spec-bar {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .spec-cell { padding: 20px 22px; border-right: 1px solid var(--line); }
+    .spec-cell:last-child { border-right: 0; }
+    .spec-cell b { display: block; font-family: var(--font-label); font-size: 1.22rem; font-weight: 700; }
+    .spec-cell span { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+
+    /* Chapters */
+    section.chapter { padding-top: 88px; }
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px 32px;
+      margin-bottom: 24px;
+    }
+    .chapter-head > div { flex: 1 1 540px; min-width: 0; }
+    .chapter-head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; }
+    .chapter-head p { margin: 8px 0 0; color: var(--muted); max-width: 56ch; font-weight: 300; }
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      white-space: nowrap;
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(240, 184, 64, 0.35);
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    /* Reference Visual Showcase (concept-2_2.png) */
+    .ref-showcase {
+      margin: 0 0 24px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .ref-showcase img,
+    .ref-showcase .ref-fallback svg {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .ref-showcase figcaption {
+      padding: 13px 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ref-showcase figcaption b { color: var(--fg); font-weight: 600; }
+
+    /* Interactive Stage */
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .panel {
+      position: relative;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .panel h3 {
+      margin: 0 0 16px;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Ear-Cup IR Sensor Spec Panel matching 11111.jpg composition */
+    .panel.sensor-bg-panel {
+      background-color: #0d121a;
+      border-color: rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .panel.sensor-bg-panel > * { position: relative; z-index: 1; }
+    .sensor-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      margin: 0;
+    }
+    .sensor-overlay-head {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .sensor-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 262px;
+      aspect-ratio: 416 / 492;
+      overflow: hidden;
+      background: #0d121a;
+      transform: translateX(22px);
+    }
+    .sensor-overlay-head {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .sensor-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 318px;
+      aspect-ratio: 416 / 492;
+      overflow: hidden;
+      background: #0d121a;
+      transform: translateX(18px);
+    }
+    .sensor-visual img,
+    .sensor-visual svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .sensor-bottom {
+      padding-top: 8px;
+    }
+    @media (max-width: 540px) {
+      .sensor-stage { min-height: 270px; padding-top: 44px; }
+      .sensor-visual { max-width: 250px; transform: none; }
+    }
+
+    /* Authentic Light GUI Hardware/Software Widget */
+    .widget {
+      width: 310px;
+      max-width: 100%;
+      margin: 0 auto;
+      border: 1.5px solid #cfd4da;
+      border-radius: 18px;
+      background: #ffffff;
+      color: #4d4d4d;
+      padding: 14px 18px 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .widget .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #7d7d7d;
+      line-height: 1;
+    }
+    .widget .bar .w-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #7d7d7d;
+    }
+    .widget .who {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 10px;
+    }
+    .widget .who svg {
+      width: 66px;
+      height: 66px;
+      flex: none;
+    }
+    .widget .who-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .widget .id {
+      font-size: 15px;
+      font-weight: 400;
+      color: #525252;
+      line-height: 1.25;
+      margin-bottom: 5px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: "Noto Sans KR", sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.2;
+      padding: 4px 22px;
+      min-width: 124px;
+      text-align: center;
+      border-radius: 8px;
+      color: #ffffff;
+      background: #527c93;
+      transition: background 0.2s;
+    }
+    .widget.danger .badge { background: #8a4749; }
+    .temp {
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 88px;
+      font-weight: 400;
+      line-height: 1;
+      margin: 12px 0 14px;
+      letter-spacing: -0.02em;
+      color: #4d4d4d;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .temp small {
+      font-size: 26px;
+      font-weight: 600;
+      color: #4d4d4d;
+    }
+    .widget.danger .temp { color: #8a4749; }
+    .widget.danger .temp small { color: #4d4d4d; }
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .ctrl .ico {
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      border: 0;
+      flex: none;
+      padding: 0;
+      transition: background 0.18s, transform 0.12s;
+    }
+    .ctrl .ico.mic-btn {
+      width: 44px;
+      height: 44px;
+      background: #527c93;
+      cursor: pointer;
+    }
+    .ctrl .ico.mic-btn.mute {
+      background: #8a4749;
+    }
+    .ctrl .ico.mic-btn:active {
+      transform: scale(0.95);
+    }
+    .ctrl .ico.spk {
+      width: 34px;
+      height: 34px;
+      background: #57737d;
+    }
+    .ctrl .vol {
+      font-family: "Noto Sans KR", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: #4d4d4d;
+      width: 32px;
+      flex: none;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .ctrl input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      min-width: 0;
+      height: 4px;
+      border-radius: 999px;
+      background: #525252;
+      outline: none;
+      cursor: pointer;
+      margin: 0;
+    }
+    .ctrl input[type=range]::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 999px;
+      background: #525252;
+    }
+    .ctrl input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #d6d6d6;
+      border: none;
+      margin-top: -8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+    .ctrl input[type=range]::-moz-range-track {
+      height: 4px;
+      border-radius: 999px;
+      background: #525252;
+    }
+    .ctrl input[type=range]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #d6d6d6;
+      border: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    .tune { margin-top: 18px; }
+    .tune label { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); }
+    .tune input[type=range] { width: 100%; accent-color: var(--accent); margin-top: 8px; }
+    .tune .range { display: flex; justify-content: space-between; font-family: var(--font-label); font-size: 0.78rem; color: var(--muted); }
+    .note { font-size: 0.84rem; color: var(--muted); margin-top: 12px; }
+
+    .spec { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin-top: 14px; font-size: 0.88rem; }
+    .spec dt { color: var(--muted); }
+    .spec dd { margin: 0; font-family: var(--font-label); font-weight: 500; }
+    .sensor-title { font-weight: 700; font-size: 1.05rem; display: flex; gap: 8px; align-items: center; }
+    .sensor-title i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .sensor-sub { color: var(--muted); font-size: 0.82rem; margin-left: 16px; }
+
+    /* Authentic Light Desktop App Window (a.png, b.png, c.png, d.png) */
+    .dash {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .app-win {
+      background: #ffffff;
+      color: #4d4d4d;
+      border: 1.5px solid #cfd4da;
+      border-radius: 16px;
+      overflow: hidden;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .app-bar {
+      display: flex;
+      align-items: center;
+      padding: 15px 24px 13px;
+      border-bottom: 1.5px solid #8a8f96;
+      background: #ffffff;
+      gap: 12px;
+      flex: none;
+    }
+    .app-nav {
+      display: flex;
+      align-items: center;
+      gap: 54px;
+      padding-left: 18px;
+    }
+    .app-tab {
+      position: relative;
+      background: none;
+      border: 0;
+      padding: 4px;
+      color: #9ea4ab;
+      display: grid;
+      place-items: center;
+      transition: color 0.15s;
+    }
+    .app-tab:hover { color: #527c93; }
+    .app-tab.on { color: #527c93; }
+    .app-tab.on::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid #527c93;
+    }
+    .app-bar .sp { flex: 1; }
+    .app-winctrl {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #527c93;
+    }
+    .app-body-wrap {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      padding: 30px 18px 34px 32px;
+      gap: 18px;
+    }
+    .app-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .app-scrollrail {
+      width: 14px;
+      flex: none;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      margin-top: 44px;
+      margin-bottom: 8px;
+    }
+    .app-scrollrail::before {
+      content: "";
+      width: 2px;
+      height: 100%;
+      background: #6c6c6c;
+      border-radius: 2px;
+    }
+    .app-scrollrail::after {
+      content: "";
+      position: absolute;
+      top: 26%;
+      width: 10px;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #cfd4da;
+    }
+
+    /* Manager Header & 8-Column Grid (a.png) */
+    .mgr {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 18px;
+    }
+    .mgr .me {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #4d4d4d;
+    }
+    .mgr .me svg { width: 32px; height: 32px; }
+    .mgr-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .legend {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      color: #7d7d7d;
+      font-size: 12.5px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend svg { width: 24px; height: 24px; }
+    .sync-ico {
+      color: #527c93;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 4px;
+    }
+
+    .grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      align-content: space-evenly;
+      gap: 32px 10px;
+      margin-top: 24px;
+    }
+    .u {
+      background: none;
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 2px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .u:hover { background: rgba(82, 124, 147, 0.08); }
+    .u[aria-pressed=true] { background: rgba(82, 124, 147, 0.13); outline: 1.5px solid #527c93; }
+    .u svg { width: 54px; height: 54px; }
+    .u span { font-size: 11.5px; color: #8c8c8c; font-weight: 400; letter-spacing: -0.01em; }
+    .u.danger span { color: #8a4749; font-weight: 600; }
+    .u.danger svg { animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { .u.danger svg { animation: none; } }
+
+    /* Side Alert Card matching d.png & preserving native widget aspect ratio (310px) */
+    .side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+      width: 310px;
+      max-width: 100%;
+    }
+    .alert-card {
+      width: 310px;
+      max-width: 100%;
+      height: 306px;
+      min-height: 306px;
+      flex: none;
+      margin: 0;
+      background: #ffffff;
+      color: #6b6b6b;
+      border: 1.5px solid #cfd4da;
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      font-family: "Noto Sans KR", sans-serif;
+    }
+    .alert-card .top2 {
+      background: #8a4749;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1.48rem;
+      padding: 11px 12px;
+      line-height: 1.2;
+      flex: none;
+    }
+    .alert-card .mid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 18px;
+    }
+    .alert-card.is-safe .mid {
+      padding-top: 38px;
+      padding-bottom: 18px;
+    }
+    .alert-card .hero-av svg {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto;
+    }
+    .alert-card .safe-pill {
+      display: inline-block;
+      margin: 0 auto;
+      background: #527c93;
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 600;
+      padding: 8px 26px;
+      border-radius: 10px;
+      line-height: 1.2;
+    }
+    .alert-card .name {
+      font-size: 1.22rem;
+      color: #7d7d7d;
+      margin: 0;
+      line-height: 1.25;
+      font-weight: 400;
+    }
+    .alert-card .cnt {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 0;
+      font-size: 1.28rem;
+      line-height: 1;
+      color: #555555;
+    }
+    .alert-card .cnt span { display: inline-flex; align-items: center; gap: 8px; }
+    .alert-card .cnt svg { width: 32px; height: 32px; }
+
+    #w2 {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #w2 .widget {
+      margin: 0;
+    }
+
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; justify-content: center; }
+    .btn { border: 1px solid var(--line); background: var(--bg-elev); padding: 9px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; flex: 1; text-align: center; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .flow { font-size: 0.82rem; color: var(--muted); margin: 14px 0 0; }
+
+    /* User List (b.png) */
+    .sub-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #555555;
+      margin: 0 0 18px 8px;
+    }
+    .sub-title svg { width: 22px; height: 22px; }
+    .ul-cols {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 0 24px;
+      padding: 0 8px;
+    }
+    .ul-divider {
+      background: #c5c9ce;
+      width: 1px;
+      height: 100%;
+    }
+    .ur {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 4px;
+      font-size: 13px;
+      color: #2b2b2b;
+    }
+    .ur svg { width: 44px; height: 44px; flex: none; }
+    .ur .meta {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 4px 10px;
+      line-height: 1.35;
+    }
+    .ur .del {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #d4d7dc;
+      background: #ffffff;
+      color: #c2c6cc;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .ur .del:hover { border-color: #8a4749; color: #8a4749; }
+    .ur.add .plus {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #d5d7da;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1;
+      flex: none;
+    }
+
+    /* Event List (c.png) */
+    .ev-list { padding: 0 8px; }
+    .ev {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 8px;
+      border-bottom: 1px solid #b8bcc2;
+      font-size: 13px;
+      color: #2b2b2b;
+      flex-wrap: wrap;
+    }
+    .ev > svg { width: 44px; height: 44px; flex: none; }
+    .ev .who { flex: 1; min-width: 190px; line-height: 1.45; }
+    .ev .when {
+      color: #2b2b2b;
+      font-size: 13px;
+      text-align: center;
+      width: 96px;
+      line-height: 1.45;
+    }
+    .ev .t {
+      font-size: 32px;
+      font-weight: 400;
+      color: #8a4749;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 148px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .ev .t svg { width: 34px; height: 34px; }
+    .ev .t small { font-size: 14px; font-weight: 600; color: #2b2b2b; align-self: flex-end; margin-bottom: 3px; }
+    .ev .del {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #d4d7dc;
+      background: #ffffff;
+      color: #c2c6cc;
+      display: grid;
+      place-items: center;
+      flex: none;
+      margin-left: auto;
+    }
+
+    /* Status Cards Showcase (d.png) */
+    .cards { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+    .d-card {
+      width: 244px;
+      background: #ffffff;
+      border: 1.5px solid #cfd4da;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      font-family: "Noto Sans KR", sans-serif;
+    }
+    .d-card .d-top {
+      background: #8a4749;
+      color: #ffffff;
+      font-size: 1.55rem;
+      font-weight: 600;
+      padding: 10px;
+      line-height: 1.2;
+    }
+    .d-card .d-body { padding: 24px 16px 22px; }
+    .d-card .d-av svg { width: 126px; height: 126px; margin: 0 auto; }
+    .d-card .d-pill {
+      display: inline-block;
+      margin-top: 14px;
+      background: #527c93;
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 600;
+      padding: 8px 26px;
+      border-radius: 10px;
+      line-height: 1.2;
+    }
+    .d-card .d-cnt {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 16px;
+      font-size: 1.35rem;
+      color: #555555;
+    }
+    .d-card .d-cnt span { display: inline-flex; align-items: center; gap: 8px; }
+    .d-card .d-cnt svg { width: 34px; height: 34px; }
+    .d-card .d-nm {
+      margin-top: 12px;
+      font-size: 1.35rem;
+      color: #8c8c8c;
+      font-weight: 400;
+    }
+
+    footer {
+      margin-top: 92px;
+      padding: 28px 0 54px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .spec-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage, .dash { grid-template-columns: minmax(0, 1fr); }
+      .side { width: 100%; }
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .app-nav { gap: 28px; padding-left: 6px; }
+    }
+    @media (max-width: 680px) {
+      .ul-cols { grid-template-columns: minmax(0, 1fr); }
+      .ul-divider { display: none; }
+    }
+  
+    /* ---- Hero: video backs the title; text laid over a left-weighted scrim ---- */
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 70; }
+    .hero-media { height: auto; min-height: clamp(560px, 84vh, 820px); display: flex; align-items: center; isolation: isolate; }
+    .hero-media video { position: absolute; inset: 0; height: 100%; object-position: 68% 30%; opacity: 1; z-index: -2; }
+    .hero-media::after { z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(9,11,16,0.93) 0%, rgba(9,11,16,0.78) 34%, rgba(9,11,16,0.18) 68%, rgba(9,11,16,0.05) 100%),
+        linear-gradient(180deg, rgba(9,11,16,0.35) 0%, rgba(9,11,16,0) 30%, rgba(9,11,16,0.55) 78%, var(--bg) 100%); }
+    .hero-inner { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 96px max(18px, env(safe-area-inset-right, 0px)) 150px max(18px, env(safe-area-inset-left, 0px)); }
+    .hero-inner h1 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); line-height: 1.06; letter-spacing: -0.035em; text-shadow: 0 2px 30px rgba(0,0,0,0.45); }
+    .hero-inner h1 em { font-style: normal; color: var(--accent); }
+    .hero-name { margin-top: 18px; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: -0.02em; }
+    .hero-inner .editorial-lead { margin-top: 10px; max-width: 34em; color: rgba(243,245,248,0.84); }
+    .hero-inner .btn-ghost { background: rgba(9,11,16,0.45); border-color: rgba(255,255,255,0.28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .hero-foot { position: absolute; left: 0; right: 0; bottom: 78px; }
+    .hero-foot .in { max-width: var(--max-w); margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px)); display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+    .hero-media .hero-foot .vbtn { position: static; width: 38px; height: 38px; }
+    .scene { display: flex; align-items: center; gap: 12px; font-family: var(--font-label); font-size: 0.78rem; color: rgba(243,245,248,0.9); background: rgba(9,11,16,0.55); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 7px 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .scene .bars { display: flex; gap: 4px; }
+    .scene .bars i { width: 18px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.25); }
+    .scene .bars i.on { background: var(--accent); }
+    .spec-bar { position: relative; z-index: 3; margin-top: -48px; }
+    .spec-cell { min-width: 0; }
+    /* sensor still: light studio background cropped from the product render */
+    /* sensor panel: title floats over the still, specs sit underneath in a tight list */
+    .panel.sensor-bg-panel { display: block; padding: 20px 22px; }
+    .panel.sensor-bg-panel > h3 { margin-bottom: 10px !important; }
+    .panel.sensor-bg-panel > .sensor-stage { position: static; display: block; min-height: 0; padding: 0; max-width: 280px; margin: 0 auto; }
+    .sensor-overlay-head { position: absolute; top: 58px; left: 22px; z-index: 2; text-shadow: 0 1px 12px #0d121a; }
+    .sensor-visual { width: 100%; max-width: 280px; margin: 0; transform: none; background: #0d121a; border-radius: 14px; }
+    .sensor-bottom { padding-top: 0; margin-top: 12px; }
+    .sensor-bottom .spec { margin-top: 0 !important; gap: 4px 18px; font-size: 0.84rem; }
+    @media (max-width: 960px) {
+      .hero-media::after { background: linear-gradient(180deg, rgba(9,11,16,0.72) 0%, rgba(9,11,16,0.55) 45%, var(--bg) 100%); }
+      .spec-cell { border-bottom: 1px solid var(--line); }
+      .spec-cell:nth-child(2n) { border-right: 0; }
+      .spec-cell:last-child { grid-column: 1 / -1; border-bottom: 0; }
+    }
+    @media (max-width: 680px) {
+      .hero-inner { padding-top: 64px; padding-bottom: 170px; }
+      .hero-foot { bottom: 70px; }
+      .hero-foot .in { justify-content: space-between; }
+    }
+
+    /* ---- Design concept chapter ---- */
+    .concept-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+    .concept-main-card, .concept-sub-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; min-width: 0; }
+    .concept-main-card { display: flex; flex-direction: column; }
+    .concept-stage { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding: 20px 20px 0; min-height: 340px; background: transparent; }
+    .concept-stage img { display: block; max-width: 100%; max-height: 430px; width: auto; height: auto; filter: drop-shadow(0 0 1px rgba(255,255,255,0.45)) drop-shadow(0 0 22px rgba(120,160,200,0.16)); }
+    .main-caption { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 18px 22px 22px; border-top: 1px solid var(--line); }
+    .caption-item strong { display: block; font-family: var(--font-label); font-size: 0.86rem; margin-bottom: 4px; }
+    .caption-item span { display: block; font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+    .concept-sub-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .concept-sub-card { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 18px; padding: 16px; }
+    .sub-img-wrap { display: grid; place-items: center; height: 100%; padding: 10px; border-radius: 10px; background: transparent; }
+    .sub-img-wrap img { width: 100%; max-height: 190px; object-fit: contain; filter: drop-shadow(0 0 1px rgba(255,255,255,0.45)); }
+    .sub-text h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+    .sub-text p { margin: 0; font-size: 0.86rem; line-height: 1.6; color: var(--muted); }
+    #concept .chapter-head > div { flex: 1 1 560px; min-width: 0; }
+    #concept .chapter-head p:not(.kicker) { max-width: 112ch; }
+    @media (max-width: 900px) { .concept-grid { grid-template-columns: minmax(0, 1fr); } .concept-sub-card { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) { .main-caption { grid-template-columns: minmax(0, 1fr); } .concept-stage { min-height: 260px; } }
+</style>
+
+  <div class="progress-rail" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-lockup" href="../index.html">
+        <b>Portfolio</b>
+        <span>PRODUCT · UI/UX</span>
+      </a>
+      <nav class="nav-slots" aria-label="포트폴리오 프로젝트">
+        <a href="../index.html"><span class="idx">01</span>PartiKon</a>
+        <a href="../chorder/index.html"><span class="idx">02</span>Chorder</a>
+        <a href="#top" class="is-active" aria-current="page"><span class="idx">03</span>Thermal Headset</a>
+        <a href="../sleepcare/index.html"><span class="idx">04</span>SleepCare</a>
+        <a class="is-disabled" aria-disabled="true"><span class="idx">05</span>PA System <span class="pill-soon">준비 중</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero-media">
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-label="콜센터에서 체온모니터링 헤드셋을 착용하고 상담하는 장면, 센서 작동과 이어컵 내부 구조, 모니터링 화면이 이어지는 콘셉트 영상">
+        <source src="media/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-inner" id="editorial">
+        <p class="kicker">WEARABLE · HEALTHCARE · DIRAGIC 2021</p>
+        <h1>Stay Safe!<br><em>Thermal Headset</em> GUI!</h1>
+        <p class="hero-name">체온모니터링 헤드셋</p>
+        <p class="editorial-lead">
+          실시간 체온 측정과 발열 알람 기능을 결합한 헬스케어 웨어러블 디바이스와
+          20명 단위 그룹관리 프로그램 GUI를 설계했습니다.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#headset">위젯 시뮬레이터 보기 ↗</a>
+          <a class="btn-ghost" href="#manager">관리자 대시보드 ↓</a>
+        </div>
+      </div>
+      <div class="hero-foot"><div class="in">
+        <div class="scene"><span class="bars" id="sceneBars"><i></i><i></i><i></i><i></i></span><span id="sceneLabel">상담 현장 착용</span></div>
+        <button type="button" class="vbtn" id="heroVideoBtn" aria-label="배경 영상 일시정지">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+      </div></div>
+    </div>
+
+    <div class="wrap">
+      <div class="spec-bar" role="region" aria-label="핵심 사양">
+          <div class="spec-cell"><b>IR Sensor</b><span>Thermopile &amp; 광학장치</span></div>
+          <div class="spec-cell"><b>34.4~42.2℃</b><span>측정 범위 (0.1℃ 단위)</span></div>
+          <div class="spec-cell"><b>&lt; 1 sec</b><span>응답 속도</span></div>
+          <div class="spec-cell"><b>20 Users</b><span>그룹관리 대시보드</span></div>
+          <div class="spec-cell"><b>100%</b><span>Product &amp; GUI Design</span></div>
+        </div>
+
+
+      <!-- 01. HEADSET & REFERENCE VISUALS -->
+      <section class="chapter" id="headset">
+        <div class="chapter-head">
+          <div>
+            <p class="kicker">DIRAGIC · 2021 · DESIGN LEAD 100%</p>
+            <h2>체온모니터링 헤드셋</h2>
+            <p>사용 시나리오에 따른 디바이스와 사용자 프로그램 연계를 검토해 상태 전환과 알람이 직관적으로 전달되도록 구성했습니다.</p>
+          </div>
+          <span class="role-pill">Product 100% · GUI 100%</span>
+        </div>
+
+        <figure class="ref-showcase">
+          <img src="media/ref-manager.jpg" loading="lazy" alt="콜센터 환경에서 체온모니터링 헤드셋 사용자 위젯(Danger!! 39.8℃)과 그룹 관리자 프로그램 발열자 감지 알람 연계 시나리오">
+          <figcaption>
+            <b>그룹 관리자 프로그램 발열자 감지 알람 시나리오</b>
+            <span>사용자 위젯(39.8℃ Danger!!) → 그룹 관리자 대시보드 실시간 경고 연동</span>
+          </figcaption>
+        </figure>
+
+        <div class="stage">
+          <div class="panel">
+            <h3>Interactive User Widget</h3>
+            <div id="w1"></div>
+            <div class="tune">
+              <label for="t1"><span>측정 체온</span><span id="t1v" style="font-family:var(--font-label)">36.5 ℃</span></label>
+              <input id="t1" type="range" min="34.4" max="42.2" step="0.1" value="36.5">
+              <div class="range"><span>34.4</span><span>발열 기준 37.5</span><span>42.2</span></div>
+            </div>
+            <p class="note">슬라이더를 움직이면 Normal에서 Danger!!로 상태와 아바타가 함께 전환됩니다. (기준값 37.5℃는 예시)</p>
+          </div>
+          <div class="panel sensor-bg-panel">
+            <h3 style="margin-bottom: 10px;">Ear-Cup IR Sensor Spec</h3>
+            <div class="sensor-stage">
+              <div class="sensor-overlay-head">
+                <div class="sensor-title"><i></i>체온 IR센서</div>
+                <div class="sensor-sub">Thermopile IR sensor</div>
+              </div>
+              <div class="sensor-visual" id="sensorVisualBox">
+                <img src="media/sensor.jpg" alt="체온모니터링 헤드셋 이어컵 내부 IR 센서 및 PCB 단면">
+              </div>
+            </div>
+            <div class="sensor-bottom">
+              <dl class="spec" style="margin-top: 6px;">
+                <dt>구성</dt><dd style="font-family:var(--font-body)">디지털 출력 센서 &amp; 특수 조리개 광학장치</dd>
+                <dt>측정범위</dt><dd>34.4 ℃ ~ 42.2 ℃</dd>
+                <dt>온도단위</dt><dd>0.1 ℃</dd>
+                <dt>측정시간</dt><dd style="font-family:var(--font-body)">1초 이내</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. MANAGER -->
+      <section class="chapter" id="manager">
+        <div class="chapter-head">
+          <div>
+            <p class="kicker">GROUP MONITOR · GUI/UX 100%</p>
+            <h2>체온 모니터링 그룹관리 프로그램 GUI</h2>
+            <p>콜센터·오피스 등 다수 인원의 상태를 한 화면에서 파악하고 발열자 알람 및 개별 위젯으로 즉시 대응합니다.</p>
+          </div>
+          <span class="role-pill">GUI / UX Design 100%</span>
+        </div>
+
+        <div class="dash">
+          <div class="app-win">
+            <div class="app-bar">
+              <div class="app-nav" role="tablist" aria-label="관리자 앱 탭">
+                <button type="button" class="app-tab on" data-mtab="grid" aria-selected="true" aria-label="그룹 모니터링 그리드">
+                  <svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="1.5" width="23" height="17" rx="3.5"/><circle cx="6.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="10.5" r="1" fill="currentColor" stroke="none"/></svg>
+                </button>
+                <button type="button" class="app-tab" data-mtab="users" aria-selected="false" aria-label="User List">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9.5" r="3.4" fill="currentColor" stroke="none"/><path d="M6.2 19.2c1.3-3.4 10.3-3.4 11.6 0" fill="currentColor" stroke="none"/></svg>
+                </button>
+                <button type="button" class="app-tab" data-mtab="events" aria-selected="false" aria-label="Event List">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M12 6.5V12l3.8 2.4" stroke-linecap="round"/></svg>
+                </button>
+                <button type="button" class="app-tab" data-mtab="settings" aria-selected="false" aria-label="환경설정">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 6.5v1.5M12 16v1.5M6.5 12H8M16 12h1.5M8.1 8.1l1.1 1.1M14.8 14.8l1.1 1.1M15.9 8.1l-1.1 1.1M9.2 14.8l-1.1 1.1" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <span class="sp"></span>
+              <div class="app-winctrl" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="1.5" width="15" height="15" stroke="#527c93" stroke-width="1.8"/><rect x="8" y="8" width="8.5" height="8.5" fill="#527c93"/></svg>
+                <svg width="16" height="16" viewBox="0 0 18 18" stroke="#527c93" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg>
+              </div>
+            </div>
+            <div class="app-body-wrap">
+              <div class="app-body" id="mgrMainBody">
+                <div class="mgr">
+                  <div class="me" id="me"></div>
+                  <div class="mgr-right">
+                    <div class="legend" id="legend"></div>
+                    <span class="sync-ico" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M16 16h5v5"/></svg>
+                    </span>
+                  </div>
+                </div>
+                <div class="grid" id="grid" role="group" aria-label="사용자 상태"></div>
+              </div>
+              <div class="app-scrollrail" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="alert-card" id="alert"></div>
+            <div class="btns">
+              <button class="btn primary" id="sim">발열자 발생시키기</button>
+              <button class="btn" id="reset">초기화</button>
+            </div>
+            <div id="w2"></div>
+          </div>
+        </div>
+        <p class="flow">상단 4개 아이콘 탭(그리드 · User List · Event List · 설정)을 전환하거나, 사용자를 눌러 개별 헤드셋 위젯을 확인할 수 있습니다.</p>
+      </section>
+
+      <section class="chapter" id="concept">
+        <div class="chapter-head">
+          <div>
+            <p class="kicker">DESIGN CONCEPT · PRODUCT DESIGN</p>
+            <h2>절제된 미니멀 조형 속에 통합된<br>정밀 체온 측정 메커니즘</h2>
+            <p>장시간 착용하는 콜센터 업무 환경을 고려해 불필요한 장식을 배제한 슬림 밴드와 간결한 원통형 하우징으로 시각적·물리적 부담을 최소화했습니다. 심플한 외관 안에는 패드 틸트, 양방향 착용 전환, 외이도 맞춤형 IR 센서 각도 조절이 가능한 다축 기구 설계를 통합해, 일관된 측정 정확도와 쾌적한 핏을 함께 구현했습니다.</p>
+          </div>
+          <span class="role-pill">Product Design 100%</span>
+        </div>
+        <div class="concept-grid">
+          <div class="concept-main-card">
+            <div class="concept-stage"><img src="media/concept-main.png" alt="발열 감지 콜센터 헤드셋 메인 외관" loading="lazy"></div>
+            <div class="main-caption">
+              <div class="caption-item"><strong>Slim &amp; Ergonomic Form</strong><span>두상 압박을 최소화하는 슬림 밴드 및 오프셋 연결 구조</span></div>
+              <div class="caption-item"><strong>Unobtrusive Silhouette</strong><span>센서 탑재 티가 나지 않는 컴팩트한 원통형 하우징</span></div>
+            </div>
+          </div>
+          <div class="concept-sub-stack">
+            <div class="concept-sub-card">
+              <div class="sub-img-wrap"><img src="media/concept-pad.png" alt="패드 상하 방향 조절 및 좌우 착용 마이크 조절 구조" loading="lazy"></div>
+              <div class="sub-text"><h3>양방향 착용 및 패드 틸트</h3><p>귀 각도에 맞춘 이어패드 상하 틸트와 좌·우 전환이 가능한 회전형 마이크 붐 설계</p></div>
+            </div>
+            <div class="concept-sub-card">
+              <div class="sub-img-wrap"><img src="media/concept-ir.png" alt="좌우 착용 및 귀 형상에 맞춘 IR 센서 위치 조절 구조" loading="lazy"></div>
+              <div class="sub-text"><h3>외이도 맞춤형 IR 센서 조절</h3><p>좌·우 착용 방향과 개인별 외이도 형상에 맞춰 센서 조준 각도를 미세 조정하는 노즐 구조</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>체온모니터링 헤드셋 · 디라직 2021</span>
+        <span>배경 영상은 생성형 AI로 만든 콘셉트 영상이며, 사용자와 체온 값은 예시 데이터입니다.</span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var bar = document.getElementById("progressBar");
+      if (bar) {
+        function update() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + "%";
+        }
+        window.addEventListener("scroll", update, { passive: true });
+        update();
+      }
+
+      var hv = document.getElementById("heroVideo");
+      var hbtn = document.getElementById("heroVideoBtn");
+      if (hv && hbtn) {
+        var hic = hbtn.querySelector("svg");
+        var PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+        var PLAY = '<path d="M8 5v14l11-7z"/>';
+        function syncHeroVideo() {
+          var paused = hv.paused;
+          hic.innerHTML = paused ? PLAY : PAUSE;
+          hbtn.setAttribute("aria-label", paused ? "배경 영상 재생" : "배경 영상 일시정지");
+        }
+        hbtn.addEventListener("click", function () {
+          if (hv.paused) var p = hv.play(); if (p && p.catch) p.catch(function () {});
+          else hv.pause();
+        });
+        hv.addEventListener("play", syncHeroVideo);
+        hv.addEventListener("pause", syncHeroVideo);
+        syncHeroVideo();
+      }
+
+      var DANGER_AT = 37.5;
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+
+      function avatar(status, noRing) {
+        var bg = '#d5d8dc', fg = '#527c93', ring = '';
+        if (status === 'danger') {
+          bg = '#f0be5b';
+          fg = '#8a4749';
+          if (!noRing) {
+            ring = '<circle cx="30" cy="30" r="29" fill="none" stroke="#f1c15d" stroke-width="1.5" opacity=".8"/><circle cx="30" cy="30" r="26.5" fill="none" stroke="#f1c15d" stroke-width="1" opacity=".55"/>';
+          }
+        }
+        if (status === 'logout') { fg = '#9aa1a8'; }
+        var uid = status + (noRing ? '_nr' : '');
+        return '<svg viewBox="0 0 60 60" aria-hidden="true">' + ring +
+          '<defs><clipPath id="c' + uid + '"><circle cx="30" cy="30" r="24"/></clipPath></defs>' +
+          '<circle cx="30" cy="30" r="24" fill="' + bg + '"/><g clip-path="url(#c' + uid + ')" fill="' + fg + '">' +
+          '<circle cx="30" cy="23.5" r="8.8"/><ellipse cx="30" cy="49.5" rx="16.5" ry="13.5"/></g></svg>';
+      }
+
+      var MIC_MUTE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+        '<rect x="9" y="3.5" width="6" height="10" rx="3" fill="#ffffff"/>' +
+        '<path d="M6.5 11a5.5 5.5 0 0 0 11 0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M12 16.5v3.2M8.8 19.7h6.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M5 19L19 5" stroke="#8a4749" stroke-width="3.6" stroke-linecap="round"/>' +
+        '<path d="M5 19L19 5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>' +
+        '</svg>';
+      var MIC_ON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+        '<rect x="9" y="3.5" width="6" height="10" rx="3" fill="#ffffff"/>' +
+        '<path d="M6.5 11a5.5 5.5 0 0 0 11 0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M12 16.5v3.2M8.8 19.7h6.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>' +
+        '</svg>';
+      var SPK = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+        '<path d="M4 9.5h3.5L12 5.8v12.4l-4.5-3.7H4z" fill="#ffffff"/>' +
+        '<path d="M14.5 9.2c1.1 1.3 1.1 4.3 0 5.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<path d="M16.8 7.2c1.8 2.2 1.8 7.4 0 9.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<path d="M19.1 5.2c2.5 3.1 2.5 10.5 0 13.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>' +
+        '</svg>';
+      var W_GEAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>';
+      var W_CLOSE = '<svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>';
+      var GEAR = '<svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/></svg>';
+      var X = '<svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>';
+      var TRASH = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 6h11M8 6V4.2h4V6M6.2 6l.8 10.5h6l.8-10.5M8.8 8.8v5M11.2 8.8v5"/></svg>';
+
+      function widget(id, temp, vol, muted) {
+        var d = temp >= DANGER_AT;
+        var isMuted = muted !== false;
+        return '<div class="widget' + (d ? ' danger' : '') + '">' +
+          '<div class="bar"><span class="w-icon" aria-label="설정">' + W_GEAR + '</span><span class="w-icon" aria-label="닫기">' + W_CLOSE + '</span></div>' +
+          '<div class="who">' + avatar(d ? 'danger' : 'normal', true) + '<div class="who-meta"><div class="id">ID: ' + id + '</div><span class="badge">' + (d ? 'Danger!!' : 'Normal') + '</span></div></div>' +
+          '<div class="temp">' + temp.toFixed(1) + '<small>℃</small></div>' +
+          '<div class="ctrl"><button type="button" class="ico mic-btn' + (isMuted ? ' mute' : '') + '" aria-pressed="' + isMuted + '" aria-label="마이크 음소거 전환">' + (isMuted ? MIC_MUTE : MIC_ON) + '</button><span class="ico spk" aria-hidden="true">' + SPK + '</span><span class="vol">' + vol + '</span><input type="range" min="0" max="10" value="' + vol + '" aria-label="볼륨" class="vr"></div></div>';
+      }
+
+      function bindWidgetControls(root) {
+        root.querySelectorAll('.widget').forEach(function (w) {
+          var r = $('.vr', w), v = $('.vol', w), m = $('.mic-btn', w);
+          if (r && v) {
+            r.addEventListener('input', function () { v.textContent = r.value; });
+          }
+          if (m) {
+            m.addEventListener('click', function () {
+              var nextMute = !m.classList.contains('mute');
+              m.classList.toggle('mute', nextMute);
+              m.setAttribute('aria-pressed', String(nextMute));
+              m.innerHTML = nextMute ? MIC_MUTE : MIC_ON;
+            });
+          }
+        });
+      }
+
+      function mountWidget(el, id, temp) {
+        var vol = 6;
+        el.innerHTML = widget(id, temp, vol, true);
+        bindWidgetControls(el);
+      }
+
+      var t1 = $('#t1'), t1v = $('#t1v'), w1 = $('#w1');
+      function draw1() {
+        var t = parseFloat(t1.value);
+        t1v.textContent = t.toFixed(1) + ' ℃';
+        var keepVol = $('.vr', w1) ? $('.vr', w1).value : 6;
+        var keepMute = $('.mic-btn', w1) ? $('.mic-btn', w1).classList.contains('mute') : true;
+        w1.innerHTML = widget('2G_user3', t, keepVol, keepMute);
+        bindWidgetControls(w1);
+      }
+      t1.addEventListener('input', draw1);
+      draw1();
+
+      var users = [];
+      function seed() {
+        users = [];
+        for (var i = 1; i <= 20; i++) users.push({ id: '2G_user' + i, st: 'normal', temp: 36.2 + (i % 5) * 0.1 });
+        [7, 18, 19].forEach(function (n) { users[n - 1].st = 'logout'; });
+        users[2].st = 'danger'; users[2].temp = 39.8;
+        users[13].st = 'danger'; users[13].temp = 38.6;
+      }
+      function seedAllNormal() {
+        users = [];
+        for (var i = 1; i <= 20; i++) users.push({ id: '2G_user' + i, st: 'normal', temp: 36.2 + (i % 5) * 0.1 });
+      }
+      seed();
+      var sel = 2, lastNew = 2;
+
+      var legendHtml = ['logout:Logout', 'normal:Normal', 'danger:Danger'].map(function (s) {
+        var p = s.split(':');
+        return '<span>' + avatar(p[0], true) + p[1] + '</span>';
+      }).join('');
+
+      function userRow(n) {
+        var id = '2G_user0' + n;
+        return '<div class="ur">' + avatar('normal', true) + '<div class="meta"><div>ID: ' + id + '</div><div>PW: RG123</div><div>Grup: 2G_room</div><div>Type : User</div></div><button type="button" class="del" aria-label="' + id + ' 삭제">' + TRASH + '</button></div>';
+      }
+      var addRow = '<div class="ur add"><span class="plus">+</span><div class="meta"><div>ID:</div><div>PW:</div><div>Grup:</div><div>Type :</div></div></div>';
+      var events = [
+        ['2G_user01', '2021.04. 21', '16:14:20', '39.5'],
+        ['2G_user06', '2021.04. 22', '14:32:07', '41.0'],
+        ['2G_user01', '2021.04. 30', '11:20:08', '38.2'],
+        ['2G_user01', '2021.05. 04', '09:30:00', '39.5'],
+        ['2G_user01', '2021.05. 06', '12:30:20', '40.1']
+      ];
+
+      function renderUserListInner() {
+        return '<div class="sub-title">' + avatar('normal', true) + '<span>User List</span></div>' +
+          '<div class="ul-cols">' +
+            '<div>' + [1, 2, 3, 4, 5].map(userRow).join('') + '</div>' +
+            '<div class="ul-divider" aria-hidden="true"></div>' +
+            '<div>' + [6, 7].map(userRow).join('') + addRow + addRow + addRow + '</div>' +
+          '</div>';
+      }
+
+      function renderEventListInner() {
+        return '<div class="sub-title">' + avatar('normal', true) + '<span>Event List</span></div>' +
+          '<div class="ev-list">' + events.map(function (e) {
+            return '<div class="ev">' + avatar('normal', true) +
+              '<div class="who">ID: ' + e[0] + '<br>Grup: 2G_room &nbsp; Type : User</div>' +
+              '<div class="when">' + e[1] + '<br>' + e[2] + '</div>' +
+              '<div class="t">' + avatar('danger', true) + '<span>' + e[3] + '</span><small>℃</small></div>' +
+              '<button type="button" class="del" aria-label="삭제">' + TRASH + '</button></div>';
+          }).join('') + '</div>';
+      }
+
+      function renderSettingsInner() {
+        return '<div class="sub-title">' + avatar('normal', true) + '<span>Alarm &amp; Threshold Setting</span></div>' +
+          '<div class="ul-cols">' +
+            '<div>' +
+              '<div class="ur">' + avatar('danger', true) + '<div class="meta"><div>발열 기준 온도</div><div><b>37.5 ℃</b></div><div>알람 방식</div><div>팝업 + 음성 경고</div></div></div>' +
+              '<div class="ur">' + avatar('normal', true) + '<div class="meta"><div>관리자 계정</div><div>ID: 2G_manager1</div><div>소속 그룹</div><div>Grup: 2G_room</div></div></div>' +
+            '</div>' +
+            '<div class="ul-divider" aria-hidden="true"></div>' +
+            '<div>' +
+              '<div class="ur">' + avatar('normal', true) + '<div class="meta"><div>데이터 갱신 주기</div><div>1.0 sec</div><div>이벤트 로그 보관</div><div>자동 저장 (CSV)</div></div></div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var mgrTab = 'grid';
+      function drawManager() {
+        var body = $('#mgrMainBody');
+        document.querySelectorAll('.app-tab').forEach(function (btn) {
+          var active = btn.dataset.mtab === mgrTab;
+          btn.classList.toggle('on', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        if (mgrTab === 'grid') {
+          var gHtml = users.map(function (u, i) {
+            return '<button type="button" class="u ' + u.st + '" data-i="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="' + u.id + ' ' + u.st + '">' + avatar(u.st) + '<span>' + u.id + '</span></button>';
+          }).join('');
+          body.innerHTML =
+            '<div class="mgr">' +
+              '<div class="me">' + avatar('normal', true) + '<span>ID: 2G_manager1</span></div>' +
+              '<div class="mgr-right">' +
+                '<div class="legend">' + legendHtml + '</div>' +
+                '<span class="sync-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M16 16h5v5"/></svg></span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid" id="grid" role="group" aria-label="사용자 상태">' + gHtml + '</div>';
+          $('#grid').addEventListener('click', function (e) {
+            var b = e.target.closest('.u');
+            if (!b) return;
+            sel = +b.dataset.i;
+            drawManager();
+          });
+        } else if (mgrTab === 'users') {
+          body.innerHTML = renderUserListInner();
+        } else if (mgrTab === 'events') {
+          body.innerHTML = renderEventListInner();
+        } else {
+          body.innerHTML = renderSettingsInner();
+        }
+
+        var dang = users.filter(function (u) { return u.st === 'danger'; });
+        var norm = users.filter(function (u) { return u.st === 'normal'; }).length;
+        var out = users.filter(function (u) { return u.st === 'logout'; }).length;
+        var a = $('#alert');
+        if (dang.length) {
+          var n = users[lastNew].st === 'danger' ? users[lastNew] : dang[dang.length - 1];
+          a.classList.remove('is-safe');
+          a.innerHTML =
+            '<div class="top2">Danger!!</div>' +
+            '<div class="mid">' +
+              '<div class="hero-av">' + avatar('danger') + '</div>' +
+              '<div class="name">' + n.id + '</div>' +
+              '<div class="cnt"><span>' + avatar('danger', true) + dang.length + '</span><span>' + avatar('normal', true) + norm + '</span><span>' + avatar('logout', true) + out + '</span></div>' +
+            '</div>';
+        } else {
+          a.classList.add('is-safe');
+          a.innerHTML =
+            '<div class="mid">' +
+              '<div class="hero-av">' + avatar('normal', true) + '</div>' +
+              '<div class="safe-pill">안전상황 유지</div>' +
+              '<div class="cnt"><span>' + avatar('normal', true) + norm + '</span><span>' + avatar('logout', true) + out + '</span></div>' +
+            '</div>';
+        }
+        var u = users[sel];
+        if (u.st === 'logout') $('#w2').innerHTML = '<p class="note" style="text-align:center">' + u.id + ' 은 로그아웃 상태입니다.</p>';
+        else mountWidget($('#w2'), u.id, u.temp);
+      }
+
+      document.querySelectorAll('.app-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mgrTab = btn.dataset.mtab;
+          drawManager();
+        });
+      });
+      $('#sim').addEventListener('click', function () {
+        var c = users.map(function (u, i) { return u.st === 'normal' ? i : -1; }).filter(function (i) { return i >= 0; });
+        if (!c.length) return;
+        var i = c[Math.floor(Math.random() * c.length)];
+        users[i].st = 'danger'; users[i].temp = 37.6 + Math.round(Math.random() * 30) / 10;
+        lastNew = i; sel = i; mgrTab = 'grid'; drawManager();
+      });
+      $('#reset').addEventListener('click', function () { seedAllNormal(); sel = 0; lastNew = 0; mgrTab = 'grid'; drawManager(); });
+      drawManager();
+    })();
+
+      (function () {
+        var hv = document.getElementById("heroVideo");
+        if (!hv) return;
+        var scenes = [{ t: 0, l: "상담 현장 착용" }, { t: 1.8, l: "IR 센서 측정" }, { t: 3.8, l: "이어컵 내부 구조" }, { t: 5.8, l: "체온 상태 모니터링" }];
+        var bars = document.querySelectorAll("#sceneBars i"), lab = document.getElementById("sceneLabel"), cur = -1;
+        function setScene(i) { if (i === cur) return; cur = i; lab.textContent = scenes[i].l; bars.forEach(function (b, k) { b.classList.toggle("on", k <= i); }); }
+        setScene(0);
+        hv.addEventListener("timeupdate", function () { var i = 0; scenes.forEach(function (s, k) { if (hv.currentTime >= s.t) i = k; }); setScene(i); });
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { hv.removeAttribute("autoplay"); hv.pause(); }
+      })();
+  </script>
+
+<style>@media(max-width:760px){.nav-slots{flex-wrap:nowrap;overflow-x:auto;max-width:100%;min-width:0;padding-bottom:8px}.nav-slots a{flex:none;white-space:nowrap}}</style>
+</body></html>
