@@ -29,7 +29,7 @@ html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--stage);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,li,dd{word-break:keep-all;overflow-wrap:anywhere}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .nav{position:sticky;top:0;z-index:40;background:rgba(19,14,29,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
@@ -87,6 +87,7 @@ section{padding:clamp(52px,7vw,88px) 0}
 .card .meta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--dim)}
 .card .meta b{font-family:var(--mono);font-weight:500;letter-spacing:.04em;color:var(--muted)}
 .card .go{color:var(--yellow);font-weight:600}
+@media(min-width:821px){.cards .card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}.cards .card:last-child:nth-child(odd) .thumb{width:calc(50% - 11px);flex:none}.cards .card:last-child:nth-child(odd) .body{justify-content:center}.cards .card:last-child:nth-child(odd) .meta{margin-top:12px}}
 .card.soon{border-style:dashed;cursor:default}
 .card.soon:hover{transform:none;border-color:var(--line);box-shadow:none}
 .card.soon .thumb{display:grid;place-items:center;font-family:var(--display);font-size:clamp(44px,7vw,72px);color:rgba(236,226,255,.1)}
@@ -149,7 +150,7 @@ footer a:hover{color:var(--fg)}
         <span class="sub">Device UX / HMI / Product Experience Designer</span>
       </h1>
       <p class="lead">제품디자인과 GUI를 통합적으로 설계하며, 하드웨어와 소프트웨어가 만나는 사용자 경험을 실제 개발 관점에서 구체화하는 디자이너입니다.</p>
-      <p class="body">저는 제품의 외형만 만드는 디자이너가 아니라, 제품을 사용하는 방식과 화면을 통해 인지하는 흐름까지 함께 설계합니다.<br>이 사이트에는 디바이스와 GUI가 결합된 제품 경험을 중심으로, 문제 정의부터 인터랙션 구조, 시각화, 상태 전달, 개발 연동 문서화까지 확장된 디자인 역할을 프로젝트별로 정리했습니다.</p>
+      <p class="body">저는 제품의 외형뿐 아니라, 사용 방식과 화면의 인지 흐름까지 함께 설계합니다.<br>이 사이트에는 디바이스와 GUI가 결합된 제품 경험을 프로젝트별로 정리했습니다.</p>
 
       <div class="btns hero-mail">
         <a class="btn primary" href="mailto:makrow@naver.com">makrow@naver.com</a>
@@ -157,7 +158,7 @@ footer a:hover{color:var(--fg)}
 
       <dl class="stats">
         <div class="stat"><dt>PROJECT YEARS</dt><dd>2007 — 현재<small>가전·오디오·헬스케어 프로젝트</small></dd></div>
-        <div class="stat"><dt>ROLE</dt><dd>Design Lead<small>Product Design 100% / GUI·UX Design 100%</small></dd></div>
+        <div class="stat"><dt>ROLE</dt><dd>Design Lead<small>Product Design / GUI·UX Design</small></dd></div>
         <div class="stat"><dt>FOCUS</dt><dd>Device + GUI<small>물리 인터페이스와 화면 흐름의 통합 설계</small></dd></div>
       </dl>
     </div>
@@ -197,7 +198,7 @@ footer a:hover{color:var(--fg)}
             <span class="kind">Karaoke Entertainment Device</span>
             <h3>PartiKon</h3>
             <p>사용자의 노래와 움직임을 함께 인식해, 퍼포먼스를 실시간 점수 피드백으로 연결하는 가정용 노래방 엔터테인먼트 기기.</p>
-            <div class="meta"><b>Product 100% / GUI·UX 100%</b><span class="go">프로젝트 보기 →</span></div>
+            <div class="meta"><b>Product / GUI·UX</b><span class="go">프로젝트 보기 →</span></div>
           </div>
         </a>
 
@@ -207,7 +208,7 @@ footer a:hover{color:var(--fg)}
             <span class="kind">Emotion AI Sound System</span>
             <h3>CHORDER</h3>
             <p>영상의 감정 변화에 맞춰 사운드를 조율하는 AI 기반 몰입형 사운드 디자인. 실시간 화면 분석으로 감정 클래스별 튜닝을 제공합니다.</p>
-            <div class="meta"><b>Product Experience Design 100%</b><span class="go">프로젝트 보기 →</span></div>
+            <div class="meta"><b>Product Experience Design</b><span class="go">프로젝트 보기 →</span></div>
           </div>
         </a>
 
@@ -217,7 +218,7 @@ footer a:hover{color:var(--fg)}
             <span class="kind">Healthcare Wearable + GUI</span>
             <h3>체온 모니터링 헤드셋</h3>
             <p>실시간 온도 측정과 발열 알람 기능을 결합한 헬스케어 웨어러블 디바이스. 개인용 위젯과 그룹관리 프로그램 GUI를 함께 설계했습니다.</p>
-            <div class="meta"><b>Product 100% / GUI·UX 100%</b><span class="go">프로젝트 보기 →</span></div>
+            <div class="meta"><b>Product / GUI·UX</b><span class="go">프로젝트 보기 →</span></div>
           </div>
         </a>
 
@@ -227,7 +228,7 @@ footer a:hover{color:var(--fg)}
             <span class="kind">Sleep Care Device + App</span>
             <h3>SleepCare</h3>
             <p>RBS 음향 유도와 컨디션 케어를 위한 헬스케어 제품 콘셉트 디자인. 수면 분석과 뇌파 시각화까지 앱 GUI 흐름으로 연결했습니다.</p>
-            <div class="meta"><b>Product &amp; GUI Design 100%</b><span class="go">프로젝트 보기 →</span></div>
+            <div class="meta"><b>Product &amp; GUI Design</b><span class="go">프로젝트 보기 →</span></div>
           </div>
         </a>
 
