@@ -43,7 +43,7 @@ h1,h2,h3,p,li,dd{word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:640px){.brand span{display:none}.navlinks{gap:14px;font-size:12px}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,116px) 0 clamp(40px,6vw,64px);border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,116px) 0 clamp(40px,6vw,64px)}
 .hero::before{content:"";position:absolute;inset:-30% -10% auto;height:120%;background:
   radial-gradient(48% 46% at 22% 18%,rgba(107,47,143,.55),transparent 70%),
   radial-gradient(40% 40% at 82% 8%,rgba(176,42,110,.42),transparent 72%),
@@ -66,6 +66,8 @@ h1 .sub{display:block;font-size:clamp(19px,2.9vw,34px);font-weight:500;line-heig
 
 /* section head */
 section{padding:clamp(52px,7vw,88px) 0}
+#profile{padding:clamp(8px,2vw,24px) 0 clamp(44px,5vw,64px)}
+#projects{border-top:1px solid var(--line);padding-top:clamp(44px,5vw,64px)}
 .shead{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:0 0 30px}
 .shead .dot{width:18px;height:18px;border-radius:50%;background:var(--yellow);flex:none;margin-bottom:5px}
 .shead h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.015em;margin:0;line-height:1.15}
