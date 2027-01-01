@@ -19,10 +19,10 @@
       --fg: #f3f5f8;
       --muted: #9aa6b5;
       --line: rgba(255, 255, 255, 0.11);
-      --accent: #f0b840;
+      --accent: #4ea1f3;
       --accent-blue: #4ea1f3;
-      --accent-ink: #120e04;
-      --accent-soft: rgba(240, 184, 64, 0.14);
+      --accent-ink: #07121e;
+      --accent-soft: rgba(78, 161, 243, 0.14);
       --max-w: 1180px;
       --font-body: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       --font-label: "Space Grotesk", "Noto Sans KR", sans-serif;
@@ -102,14 +102,14 @@
     }
     .nav-slots a .idx { font-family: var(--font-label); font-size: 0.72rem; opacity: 0.72; }
     .nav-slots a:hover { color: var(--fg); border-color: var(--line); }
-    .nav-slots a.is-active { color: var(--fg); background: var(--accent-soft); border-color: rgba(240, 184, 64, 0.45); font-weight: 600; }
+    .nav-slots a.is-active { color: var(--fg); background: var(--accent-soft); border-color: rgba(78, 161, 243, 0.45); font-weight: 600; }
     .nav-slots a.is-disabled { opacity: 0.58; }
 
     /* Hero video dissolving into dark canvas */
     .hero-media {
       position: relative;
       width: 100%;
-      height: clamp(340px, 50vh, 560px);
+      height: clamp(340px, 60vh, 640px);
       overflow: hidden;
       background: #06080c;
     }
@@ -117,7 +117,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 65%;
+      object-position: center 70%;
       opacity: 0.9;
     }
     .hero-media .vbtn {
@@ -141,8 +141,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(9, 11, 16, 0.34) 0%, rgba(9, 11, 16, 0.1) 42%, var(--bg) 100%),
-        radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(9, 11, 16, 0.68) 100%);
+        linear-gradient(180deg, rgba(9, 11, 16, 0.34) 0%, rgba(9, 11, 16, 0.1) 42%, rgba(9, 11, 16, 0.14) 76%, var(--bg) 100%),
+        radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(9, 11, 16, 0.5) 100%);
       pointer-events: none;
     }
     .scroll-cue {
@@ -219,7 +219,7 @@
       font-size: 0.8rem;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid rgba(240, 184, 64, 0.35);
+      border: 1px solid rgba(78, 161, 243, 0.35);
       padding: 8px 14px;
       border-radius: 999px;
     }
@@ -326,7 +326,7 @@
 
     .chapter-head p.kicker { max-width: none; margin: 0 0 12px; }
     /* video fallback: 5.png photo area only */
-    .hero-media { background: #06080c url("basin.jpg") center 60% / cover no-repeat; }
+    .hero-media { background: #06080c url("poster.jpg") center 70% / cover no-repeat; }
 
     /* full-width project descriptions; role pill sits on the top line */
     .chapter-head { position: relative; }
@@ -369,7 +369,13 @@
 
   <main id="top">
     <!-- Hero video dissolving into dark canvas -->
-    <div class="hero-media" role="img" aria-label="수전 일체형 세면대">
+    <div class="hero-media">
+      <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="poster.jpg" aria-label="수전 일체형 세면대 사용 장면 영상">
+        <source src="video_1.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="vbtn" id="heroVideoBtn" aria-label="배경 영상 일시정지">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
       <a class="scroll-cue" href="#editorial">SCROLL</a>
     </div>
 
