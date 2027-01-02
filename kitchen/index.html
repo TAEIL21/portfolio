@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>주방가전 · 홍삼액제조기 디자인</title>
+  <meta name="description" content="엔유씨전자(2009) 홍삼액제조기 NGM-1901S와 NGM-AUTO6200S 제품 디자인">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       PartiKon-aligned Dark Editorial Portfolio Shell (Electronic Faucet Series)
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+      --bg: #090b10;
+      --bg-elev: #10141d;
+      --surface: #151c27;
+      --fg: #f3f5f8;
+      --muted: #9aa6b5;
+      --line: rgba(255, 255, 255, 0.11);
+      --accent: #4ea1f3;
+      --accent-blue: #4ea1f3;
+      --accent-ink: #07121e;
+      --accent-soft: rgba(78, 161, 243, 0.14);
+      --max-w: 1180px;
+      --font-body: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-label: "Space Grotesk", "Noto Sans KR", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Top scroll progress rail */
+    .progress-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .progress-rail > i { display: block; height: 100%; width: 0%; background: var(--accent); }
+
+    /* Global Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding-inline: max(18px, env(safe-area-inset-left, 0px));
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+    .brand-lockup b { font-family: var(--font-label); font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-lockup span { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+    .nav-slots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-slots a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .nav-slots a .idx { font-family: var(--font-label); font-size: 0.72rem; opacity: 0.72; }
+    .nav-slots a:hover { color: var(--fg); border-color: var(--line); }
+    .nav-slots a.is-active { color: var(--fg); background: var(--accent-soft); border-color: rgba(78, 161, 243, 0.45); font-weight: 600; }
+    .nav-slots a.is-disabled { opacity: 0.58; }
+
+    /* Hero video dissolving into dark canvas */
+    .hero-media {
+      position: relative;
+      width: 100%;
+      height: clamp(340px, 50vh, 560px);
+      overflow: hidden;
+      background: #06080c;
+    }
+    .hero-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 65%;
+      opacity: 0.9;
+    }
+    .hero-media .vbtn {
+      position: absolute;
+      right: 22px;
+      top: 20px;
+      z-index: 4;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(9, 11, 16, 0.6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .hero-media .vbtn:hover { background: rgba(9, 11, 16, 0.85); }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(9, 11, 16, 0.34) 0%, rgba(9, 11, 16, 0.1) 42%, var(--bg) 100%),
+        radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(9, 11, 16, 0.68) 100%);
+      pointer-events: none;
+    }
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: rgba(243, 245, 248, 0.82);
+      text-decoration: none;
+    }
+    .scroll-cue::after { content: ""; width: 1px; height: 26px; background: linear-gradient(180deg, var(--accent), transparent); }
+
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+
+    /* Editorial Intro */
+    .editorial-head { padding-top: 24px; }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+    h1 { margin: 0; font-size: clamp(2.1rem, 5.2vw, 3.5rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.12; }
+    .editorial-lead { margin: 18px 0 0; max-width: 58ch; font-size: 1.02rem; color: var(--muted); font-weight: 300; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn-primary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); color: var(--fg); border-color: var(--line); }
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.3); }
+
+    /* 5-Column Spec Strip */
+    .spec-bar {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .spec-cell { padding: 20px 22px; border-right: 1px solid var(--line); }
+    .spec-cell:last-child { border-right: 0; }
+    .spec-cell b { display: block; font-family: var(--font-label); font-size: 1.2rem; font-weight: 700; }
+    .spec-cell span { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+
+    /* Chapters */
+    section.chapter { padding-top: 92px; }
+    .chapter-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-bottom: 24px; }
+    .chapter-head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; }
+    .chapter-head p { margin: 8px 0 0; color: var(--muted); max-width: 56ch; font-weight: 300; }
+    .role-pill {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(78, 161, 243, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    /* Full-bleed Board Frame */
+    .board-card {
+      margin: 0;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .board-card img { width: 100%; height: auto; }
+    .board-card figcaption {
+      padding: 14px 20px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      border-top: 1px solid var(--line);
+    }
+    .board-card figcaption b { color: var(--fg); font-weight: 600; }
+
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      min-width: 0;
+    }
+    .panel h3 {
+      margin: 0 0 14px;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Feature Comparison Cards */
+    .feat-list {
+      display: grid;
+      gap: 12px;
+    }
+    .feat-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+    .feat-item b {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--fg);
+      margin-bottom: 4px;
+    }
+    .feat-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* Architecture Summary Grid */
+    .arch-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .arch-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .arch-card b { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+    .arch-card span { font-size: 0.86rem; color: var(--muted); font-weight: 300; }
+
+    footer {
+      margin-top: 92px;
+      padding: 28px 0 54px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Product overview + cropped board views */
+    .crop { position: relative; overflow: hidden; }
+    .crop img { position: absolute; max-width: none; height: auto; }
+    .photo { width: 100%; height: auto; }
+    .diagram { background: #fff; }
+    .faucet-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; margin-top: 20px; }
+    .faucet-layout > .board-card { display: flex; flex-direction: column; }
+    .faucet-layout .diagram { flex: 1; min-height: 0; object-fit: contain; }
+    .faucet-layout > * { min-width: 0; }
+
+    .chapter-head p.kicker { max-width: none; margin: 0 0 12px; }
+
+    /* full-width project descriptions; role pill sits on the top line */
+    .chapter-head { position: relative; }
+    .chapter-head > div { flex: 1 1 100%; }
+    .chapter-head p:not(.kicker) { max-width: none; }
+    @media (min-width: 921px) { .chapter-head p:not(.kicker) { max-width: calc(100% - 220px); } }
+    @media (min-width: 921px) { .role-pill { position: absolute; bottom: 0; right: 0; } }
+
+    /* 03 ECO shower */
+    .shower-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+    @media (max-width: 920px) { .shower-layout { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) { .shower-hero { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% center; } }
+
+    @media (max-width: 920px) {
+      .spec-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arch-grid, .faucet-layout { grid-template-columns: minmax(0, 1fr); }
+      .spec-cell { border-bottom: 1px solid var(--line); }
+    }
+  
+    /* Red ginseng maker */
+    .white { background: #fff; }
+    .gm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+    .gm > * { min-width: 0; }
+    .gm .board-card { display: flex; flex-direction: column; }
+    .gm .board-card img { flex: 1; min-height: 0; object-fit: contain; background: #fff; padding: 16px; }
+    .arch-card.before { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .before img { width: 120px; border-radius: 50%; background: #fff; flex: none; }
+    .overview { padding-top: 56px; }
+    @media (max-width: 920px) { .gm { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) { .arch-card.before { flex-direction: column-reverse; align-items: flex-start; } }
+    .hero-shot { width: 100%; height: auto; }
+    .arch-grid.stack { margin-top: 0; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+    .gm { margin-top: 20px; }
+  </style>
+<style id="type-scale">
+h1{font-size:clamp(34px,4.6vw,56px)!important;line-height:1.15!important}
+h2{font-size:clamp(26px,3vw,34px)!important;line-height:1.25!important}
+.kicker{font-size:12.5px!important}
+.editorial-lead,h2+p{font-size:16px!important;line-height:1.7!important}
+</style>
+<style id="nav-7">
+@media(max-width:700px){.topbar-inner{flex-direction:column!important;align-items:stretch!important}.nav-slots{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;min-width:0;max-width:100%}.nav-slots a{flex:0 0 auto}}
+.nav-slots{gap:2px!important}
+.nav-slots a{padding:7px 10px!important;gap:6px!important;white-space:nowrap}
+</style>
+</head>
+<body>
+  <div class="progress-rail" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-lockup" href="../index.html">
+        <b>Portfolio</b>
+        <span>PRODUCT · UI/UX</span>
+      </a>
+      <nav class="nav-slots" aria-label="포트폴리오 프로젝트 전환">
+        <a href="../partikon/index.html"><span class="idx">01</span>PartiKon</a>
+        <a href="../chorder/index.html"><span class="idx">02</span>Chorder</a>
+        <a href="../thermal/index.html"><span class="idx">03</span>Thermal Headset</a>
+        <a href="../sleepcare/index.html"><span class="idx">04</span>SleepCare</a>
+        <a href="../pa/index.html"><span class="idx">05</span>PA System</a>
+        <a href="../faucet/index.html"><span class="idx">06</span>Electronic Faucet</a>
+        <a href="#top" class="is-active" aria-current="page"><span class="idx">07</span>Kitchen Appliances</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <section class="editorial-head overview">
+        <p class="kicker">NUC ELECTRONICS · 2009 · RED GINSENG MAKER</p>
+        <h1>홍삼액제조기<br>디자인 개발</h1>
+        <p class="editorial-lead">급수 방식과 유리단지의 배치를 바꿔, 안정감 있고 쓰기 편한 가전으로 발전시킨 두 모델입니다.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#ngm1901">01. NGM-1901S ↓</a>
+          <a class="btn-ghost" href="#auto6200">02. NGM-AUTO6200S ↓</a>
+        </div>
+      </section>
+
+      <section class="chapter" id="ngm1901">
+        <div class="chapter-head">
+          <div>
+            <p class="kicker">NUC ELECTRONICS · 2009 · 1900 SERIES</p>
+            <h2>01. NGM-1901S</h2>
+            <p>장수를 상징하는 거북이가 유리단지를 등에 진 형상에서 모티브를 얻어 안정감 있는 비례로 디자인했습니다.<br>전자식 급수 버튼으로 기존 정수기 콕크의 돌출과 중력식 토수 구조의 높고 불안정한 외형을 개선해, 정돈된 전면부와 낮고 안정적인 유리단지 실루엣을 구현했습니다.</p>
+          </div>
+          <span class="role-pill">Product 100%</span>
+        </div>
+        <figure class="board-card"><img class="hero-shot" src="ngm1901-main.jpg" alt="빨간색 홍삼액제조기 NGM-1901S"><figcaption><b>NGM-1901S</b></figcaption></figure>
+        <div class="gm">
+          <figure class="board-card"><img src="ngm1901-parts.jpg" alt="NGM-1901S 부품 구성: 캡, 도자기, 유리단지, 조작부"><figcaption><span>Cap · Ceramics pottery · Glass bottle · Control Part</span></figcaption></figure>
+          <div class="arch-grid stack">
+          <div class="arch-card before">
+              <img src="ngm-before.jpg" alt="기존 정수기 콕크 방식의 홍삼제조기">
+              <div><b>전자식 급수버튼</b><span>Before · 콕크가 돌출된 정수기 콕크 방식을 전자식 급수버튼으로 바꿔, 전면 급수부의 형상을 간결하게 정리했습니다.</span></div>
+            </div>
+          <div class="arch-card"><b>낮아진 유리단지</b><span>유리단지 위치를 낮춰 균형감과 사용성을 높였습니다.</span></div>
+          <div class="arch-card"><b>시장 성과</b><span>2009년 홈쇼핑 히트 상품으로 선정되었고, 2009~2010년 주요 매출 제품이었습니다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="auto6200">
+        <div class="chapter-head">
+          <div>
+            <p class="kicker">NUC ELECTRONICS · 2009 · AUTO6000 SERIES · FULL-AUTO SYSTEM</p>
+            <h2>02. NGM-AUTO6200S</h2>
+            <p>시간에 맞춰 물을 붓는 과정을 자동화한 홍삼제조기입니다.<br>노출되던 유리단지를 본체 안쪽으로 깊숙이 배치하고 일체감 있는 실루엣으로 정리해, 가전제품다운 완성도와 유리 보호 성능을 높였습니다.</p>
+          </div>
+          <span class="role-pill">Product 100%</span>
+        </div>
+        <figure class="board-card"><img class="hero-shot" src="auto6200-main.jpg" alt="은색과 검정색의 홍삼액제조기 NGM-AUTO6200S"><figcaption><b>NGM-AUTO6200S</b></figcaption></figure>
+        <div class="gm">
+          <figure class="board-card"><img src="auto6200-parts.jpg" alt="NGM-AUTO6200S 부품 구성: 급수구 캡, 물통, 내부 유리단지, 조작부"><figcaption><span>Cap (water inlet) · Water pail · Inner glass bottle · Control Part</span></figcaption></figure>
+          <div class="arch-grid stack">
+          <div class="arch-card"><b>Full-AUTO 급수</b><span>상단 물통을 두고, 시간에 맞춰 물을 붓는 과정을 자동화했습니다.</span></div>
+          <div class="arch-card"><b>내장형 유리단지</b><span>유리를 본체 안쪽에 배치해 사용 중의 불안감을 줄였습니다.</span></div>
+          <div class="arch-card"><b>일체형 가전 이미지</b><span>물통, 본체, 조작부가 하나로 이어지는 형태로 설계했습니다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <footer><span>홍삼액제조기 디자인 · 엔유씨전자 (2009)</span><span>Product Design</span></footer>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var bar = document.getElementById("progressBar");
+      function update() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%";
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      update();
+    })();
+  </script>
+</body>
+</html>
