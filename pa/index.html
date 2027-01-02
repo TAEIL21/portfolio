@@ -38,7 +38,8 @@ footer{padding:72px 16px 40px;text-align:center;font-size:13px;color:#737780}
 @media(max-width:760px){.nav-slots{flex-wrap:nowrap;overflow-x:auto;max-width:100%;min-width:0;padding-bottom:8px}.nav-slots a{flex:none;white-space:nowrap}}
 /* hero photo */
 .hero-media{position:relative;height:clamp(272px,44.8vh,480px);overflow:hidden;background:#101114}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block}
+.hero-media video{width:100%;height:100%;object-fit:cover;object-position:center 56%;display:block}
+.vbtn{position:absolute;z-index:1;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,16,.55);color:#fff;font-size:12px;cursor:pointer}
 @media(max-width:760px){.hero-media{height:auto}}
 .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,20,0) 88%,#101114 100%)}
 section.intro{padding-top:28px}
@@ -58,7 +59,17 @@ section.intro{padding-top:28px}
     </nav>
   </div>
 </header>
-<div class="hero-media"><img src="hero-sr.jpg" alt="스튜디오 테이블 위의 DNS-D3000 SR 앰프"></div>
+<div class="hero-media">
+<video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-label="DNS-D3000 SR 앰프의 전면 디스플레이가 켜지는 영상"><source src="hero.mp4" type="video/mp4"></video>
+<button type="button" class="vbtn" id="heroVideoBtn" aria-label="영상 일시정지">❚❚</button>
+</div>
+<script>
+(function(){var v=document.getElementById('heroVideo'),b=document.getElementById('heroVideoBtn');
+function sync(){b.textContent=v.paused?'▶':'❚❚';b.setAttribute('aria-label',v.paused?'영상 재생':'영상 일시정지')}
+b.addEventListener('click',function(){if(v.paused){v.play().catch(function(){})}else{v.pause()}});
+v.addEventListener('play',sync);v.addEventListener('pause',sync);
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();sync()}})();
+</script>
 <section class="intro"><span class="k">INTEGRATED PRODUCT &amp; UI DESIGN</span><h1>하드웨어의 물리적 조작감과<br>디스플레이의 직관적인 제어를 하나로</h1><p>SR 앰프의 실시간 채널 모니터링부터 리모트 앰프의 구역 제어, 전원 분배기의 상태 표시까지—전면 디스플레이가 탑재된 프로 오디오 장비군을 중심으로, 견고한 외관 설계와 직관적인 화면 인터페이스를 하나의 사용자 경험으로 통합했습니다.</p></section>
 <section id="lineup"><h2>제품 구성</h2><div class="lineup">
 <a class="card on" href="#sr"><span class="k">DNS-D3000</span><h3>SR 앰프</h3><p>4채널 · 터치스크린 · 조그 다이얼</p></a>
